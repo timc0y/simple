@@ -1,0 +1,9 @@
+{
+  "name": "simple-landmines-toolchain",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@interfere/landmines": "0.0.0",
+    "oxlint": "1.81.0"
+  }
+}

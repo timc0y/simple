@@ -6,6 +6,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { installCodehygiene } from "../skills/simple/scripts/codehygiene.mjs";
 
+import { installLandmines } from "../skills/simple/scripts/landmines.mjs";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const target = join(root, "skills/simple");
 export const SUPPORTED_HOSTS = Object.freeze(["opencode", "claude", "codex", "antigravity"]);
@@ -22,7 +24,7 @@ export function skillLinks(home = homedir()) {
   ];
 }
 
-export function install(home = homedir(), { withCodehygiene = false, installTool = installCodehygiene } = {}) {
+export function install(home = homedir(), { withCodehygiene = false, installTool = installCodehygiene, withLandmines = false, installLandminesTool = installLandmines } = {}) {
   // Preflight every destination before changing any existing installation.
   const links = skillLinks(home).map((link) => {
     let entry;
@@ -33,6 +35,7 @@ export function install(home = homedir(), { withCodehygiene = false, installTool
   });
   // Install only after every link destination passes preflight, before changing links.
   if (withCodehygiene) installTool();
+  if (withLandmines) installLandminesTool();
   for (const { link, entry } of links) {
     if (entry && resolve(dirname(link), readlinkSync(link)) === target) continue;
     mkdirSync(dirname(link), { recursive: true });
@@ -44,11 +47,11 @@ export function install(home = homedir(), { withCodehygiene = false, installTool
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const args = process.argv.slice(2);
-  if (args.some((arg) => arg !== "--with-codehygiene")) {
-    process.stderr.write("Usage: node scripts/link-skill.mjs [--with-codehygiene]\n");
+  if (args.some((arg) => !["--with-codehygiene", "--with-landmines"].includes(arg))) {
+    process.stderr.write("Usage: node scripts/link-skill.mjs [--with-codehygiene] [--with-landmines]\n");
     process.exitCode = 1;
   } else {
-    try { install(undefined, { withCodehygiene: args.includes("--with-codehygiene") }); }
+    try { install(undefined, { withCodehygiene: args.includes("--with-codehygiene"), withLandmines: args.includes("--with-landmines") }); }
     catch (error) { process.stderr.write(`${error.message}\n`); process.exitCode = 1; }
   }
 }

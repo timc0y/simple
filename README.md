@@ -207,6 +207,66 @@ The underlying detector is unchanged. These are optional suggestions to inspect;
 fewer candidates do not establish improved accuracy or code quality. See the
 [verification guidance](skills/simple/references/verification.md#optional-codehygiene).
 
+### Optional Landmines testing checks
+
+Use the existing Node.js 22.18+ and npm installation. No Bun or global npm package
+is required. The normal skill install stays offline; opt in explicitly:
+
+```sh
+npm run install:local -- --with-landmines
+```
+
+A skill-only installation includes the helper and locked manifests. To install the
+tool without changing any host links, run:
+
+```sh
+node /path/to/simple/scripts/landmines.mjs install
+node /path/to/simple/scripts/landmines.mjs scan --json -- tests src
+```
+
+Here `/path/to/simple` is the installed **skill directory**, not necessarily the
+repository root. The canonical checkout's helper is at
+`skills/simple/scripts/landmines.mjs`. Installation uses `npm ci --ignore-scripts`
+in a Simple-owned, lock-fingerprinted tool directory under
+`~/.local/share/simple/landmines`. `SIMPLE_LANDMINES_HOME` selects another tool-cache
+root. It pins published Landmines **0.0.0** and Oxlint **1.81.0**, including transitive
+package integrity in the bundled lockfile. The reviewed GitHub manifest says 0.1.0;
+that is not the installed npm version. Scan never downloads tools, fixes code or
+writes project configuration. The install command makes no hook or cache changes.
+
+The selected policy checks fixed real-time sleeps, retry/timeout masking, polling
+of spy/request state and lenient MSW startup. Mocks, comments, explicit return types,
+file names, test location and exports are not banned. Built-in categories and nested
+Oxlint configurations are disabled for this separate invocation; existing project
+lint commands remain unchanged. Diagnostics retain their upstream identity and exit
+status: a violation is nonzero, and an unavailable/no-files run is not a pass.
+This is source-pattern inspection, not proof that the test exercises real behavior.
+Installation and real-engine fixtures were verified on macOS; other platform packaging
+remains unverified.
+
+For a reviewed legacy exception, supply exact per-file counts:
+
+```json
+{ "no-fixed-sleep": { "tests/legacy.test.ts": 1 } }
+```
+
+```sh
+node /path/to/simple/scripts/landmines.mjs scan --allow landmines.allow.json -- tests
+```
+
+The pinned plugin rejects counts above **or below** the allowance in a linted file;
+for `no-flake-masking` this counts timeout sites, while retries remain errors.
+remove an entry at zero. Name explicit relative paths, never globs, and include those
+files in the scan. Deleted, ignored or unselected files do not receive that rule's
+stale-entry check. Explain each retained exception in the project's testing owner;
+do not generate a baseline automatically just to make the run pass.
+
+After installing, `npm run test:landmines` runs the optional real-engine fixtures;
+it fails rather than skips if the toolchain is missing. `npm test` stays offline and
+checks the helper/installer contracts independently. See the
+[adoption record](research/landmines-2026-11-17.md) for source identities, actual repo
+scans and known blind spots.
+
 **OpenCode:** choose the adapter for your installed major version. V1 registers
 [`.opencode/plugins/simple.mjs`](.opencode/plugins/simple.mjs) through `plugin`;
 V2 registers the [plugin directory](integrations/opencode-v2/package.json) through

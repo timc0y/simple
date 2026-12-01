@@ -45,6 +45,39 @@ is limited to 2,048 lines and 128 columns per line and collapses non-ASCII chara
 A clean result cannot replace tests, type checks or proof of the requested outcome.
 The helper changes presentation and focus, not the detector's accuracy.
 
+## Optional Landmines testing checks
+
+For JavaScript/TypeScript testing policy, an installed optional helper can enforce
+selected source-pattern checks:
+`node /path/to/simple/scripts/landmines.mjs scan --json -- tests src`.
+Use this skill's directory. Install only when requested, with the helper's `install`
+action or the checkout installer flag `--with-landmines`; ordinary use stays offline.
+
+The pinned policy checks fixed sleeps, retry/timeout masking, polling of spy/request
+state and lenient MSW starts. It does not ban controlled provider responses, comments,
+explicit return contracts or the project's test layout. Read the actual diagnostic
+and test boundary: replacing the implementation under test is different from providing
+a controlled response to verify the caller's failure handling. Use the real SDK or
+implementation when its behavior is the claimed proof; intercept a network boundary
+when appropriate and prove the intended unexpected-request behavior.
+
+Await the operation or an observable completion signal rather than a guessed delay.
+Do not simply delete a wait and leave an assertion that runs before the work. A
+clock/timer test can legitimately control time; a lock or process test may require
+a bounded observation that the current interface cannot expose. Preserve meaningful
+coverage and document a narrow exception rather than adding a public API for lint.
+
+Explicit per-file counts supplied with `--allow` ratchet existing exceptions: both
+new violations and stale counts in selected files fail. Keep their reason beside the
+project's testing contract; do not blanket-disable a rule or bless all current output.
+Custom timeouts are flagged syntactically, without proving they were inflated. The
+pinned MSW rule accepts callbacks without checking that they throw; a clean result
+cannot prove network isolation. Other aliases, nesting and dynamic behavior may
+escape static detection. Keep normal tests and checks. No model-quality claim follows.
+
+[Setup and allowance format](../../../README.md#optional-landmines-testing-checks) ·
+[Sources, reproduction and limits](../../../research/landmines-2026-11-17.md).
+
 ## Rendered text evidence
 
 When interface wording, slot fit or repeated claims are part of the requested
@@ -65,6 +98,17 @@ Parallax can import the report as candidate evidence. That import cannot complet
 readiness, supply missing images or establish a specialist's visual review. Preserve
 each skill's owner: Interface Craft measures the UI, Communicator handles approved
 voice/meaning evidence, and Parallax coordinates the product review.
+
+## Applying an external recommendation
+
+When a selected guide or rule changes the implementation, retain its source and
+version, the affected contract, and a check of the requested behaviour. Connect the
+rule to preconditions, action, expected and observed result, and evidence in the
+existing verification owner. A source read or clean partial scan cannot establish
+behavioural compliance. Mark untested claims explicitly. For browser-platform
+checks, use Interface Craft's focused modern-web reference when available and
+Parallax's existing evidence contract; preserve their state and screenshot needs.
+Do not install another workflow merely because the source demonstrates its own tool.
 
 ## Test-first work
 

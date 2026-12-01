@@ -1,0 +1,151 @@
+{
+  "kind": "Real CLI trial with temporary copies and explicit known limits",
+  "source": {
+    "repo": "communicator",
+    "path": "tests/workspace.test.ts",
+    "sha256": "7461c2f37b1dcc3ac91d554d0d50e1940a3125c51e2981ab866254ef7277974b",
+    "realSourceUnchanged": true
+  },
+  "cases": [
+    {
+      "scenario": "Existing real test, no allowance",
+      "exitCode": 1,
+      "files": 1,
+      "rules": 4,
+      "diagnostics": [
+        {
+          "code": "landmines-testing(no-fixed-sleep)",
+          "message": "Replace this fixed sleep with a signal: await the operation itself or a promise its handler resolves. To move time, use vi.useFakeTimers() and advance it. A sleep guesses how long real work takes and fails under CPU load."
+        }
+      ],
+      "knownLimit": false
+    },
+    {
+      "scenario": "Existing real test, exact allowance",
+      "exitCode": 0,
+      "files": 1,
+      "rules": 4,
+      "diagnostics": [],
+      "knownLimit": false
+    },
+    {
+      "scenario": "Additional fixed sleep cannot hide in allowance",
+      "exitCode": 1,
+      "files": 1,
+      "rules": 4,
+      "diagnostics": [
+        {
+          "code": "landmines-testing(no-fixed-sleep)",
+          "message": "Replace this fixed sleep with a signal: await the operation itself or a promise its handler resolves. To move time, use vi.useFakeTimers() and advance it. A sleep guesses how long real work takes and fails under CPU load."
+        },
+        {
+          "code": "landmines-testing(no-fixed-sleep)",
+          "message": "Replace this fixed sleep with a signal: await the operation itself or a promise its handler resolves. To move time, use vi.useFakeTimers() and advance it. A sleep guesses how long real work takes and fails under CPU load."
+        }
+      ],
+      "knownLimit": false
+    },
+    {
+      "scenario": "Retry added to real test cannot hide in allowance",
+      "exitCode": 1,
+      "files": 1,
+      "rules": 4,
+      "diagnostics": [
+        {
+          "code": "landmines-testing(no-flake-masking)",
+          "message": "Do not retry tests. A test that passes on rerun is a flake: wait on the event it depends on and file the failure under the flaky-test tracker."
+        }
+      ],
+      "knownLimit": false
+    },
+    {
+      "scenario": "Removing known sleep makes its allowance stale",
+      "exitCode": 1,
+      "files": 1,
+      "rules": 4,
+      "diagnostics": [
+        {
+          "code": "landmines-testing(no-fixed-sleep)",
+          "message": "This file now has 0 fixed sleeps; lower its no-fixed-sleep allowlist entry for tests/workspace.test.ts in .oxlintrc.jsonc to 0, or remove the entry at 0."
+        }
+      ],
+      "knownLimit": false
+    },
+    {
+      "scenario": "Weakened test with removed allowance shows semantic limit",
+      "exitCode": 0,
+      "files": 1,
+      "rules": 4,
+      "diagnostics": [],
+      "knownLimit": true
+    },
+    {
+      "scenario": "Awaited operation and controlled provider response remain allowed",
+      "exitCode": 0,
+      "files": 1,
+      "rules": 4,
+      "diagnostics": [],
+      "knownLimit": false
+    },
+    {
+      "scenario": "Indirect fixed sleep shows static scope limit",
+      "exitCode": 0,
+      "files": 1,
+      "rules": 4,
+      "diagnostics": [],
+      "knownLimit": true
+    }
+  ],
+  "scans": [
+    {
+      "repo": "simple",
+      "paths": [
+        "test",
+        "scripts",
+        "skills/simple/scripts"
+      ],
+      "files": 19,
+      "rules": 4,
+      "diagnostics": 0,
+      "allowances": {}
+    },
+    {
+      "repo": "communicator",
+      "paths": [
+        "src",
+        "tests",
+        "vitest.config.ts"
+      ],
+      "files": 62,
+      "rules": 4,
+      "diagnostics": 0,
+      "allowances": {
+        "no-fixed-sleep": {
+          "tests/workspace.test.ts": 1
+        }
+      }
+    },
+    {
+      "repo": "interface-craft",
+      "paths": [
+        "scripts",
+        "test"
+      ],
+      "files": 5,
+      "rules": 4,
+      "diagnostics": 0,
+      "allowances": {}
+    },
+    {
+      "repo": "parallax-review",
+      "paths": [
+        "packages",
+        "tests"
+      ],
+      "files": 46,
+      "rules": 4,
+      "diagnostics": 0,
+      "allowances": {}
+    }
+  ]
+}

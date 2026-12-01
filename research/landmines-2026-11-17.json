@@ -1,0 +1,88 @@
+{
+  "verifiedOn": "2026-11-17",
+  "policy": [
+    "no-fixed-sleep",
+    "no-flake-masking",
+    "no-unsignaled-poll",
+    "strict-msw"
+  ],
+  "installed": {
+    "@interfere/landmines": {
+      "version": "0.0.0",
+      "resolved": "https://registry.npmjs.org/@interfere/landmines/-/landmines-0.0.0.tgz",
+      "integrity": "sha512-Mgx9QPWP4QrBZ2wj+sUvYxLi8mA4/hkEUR0r7cwgmvdXI6ktF4k1ADi+uzQAptGnB0MVIn5XlOSSV9hsZXqmnA=="
+    },
+    "oxlint": {
+      "version": "1.81.0",
+      "resolved": "https://registry.npmjs.org/oxlint/-/oxlint-1.81.0.tgz",
+      "integrity": "sha512-HyrJYqeoOCL0iqaLEzGewGT48ZX99P3hxYh8udAF9RGGIghSamkXE4ClUyBpEDNqasamThgmlPbuMOe7SAZmHg=="
+    }
+  },
+  "scans": [
+    {
+      "repo": "simple",
+      "paths": [
+        "test",
+        "scripts",
+        "skills/simple/scripts"
+      ],
+      "files": 19,
+      "rules": 4,
+      "diagnostics": [],
+      "rawSha256": "5abef9a1578b80bb12f2f4c17378f9a2852efef28a1faf57eda9a1241031d95b",
+      "claim": "Selected source patterns only; exclusions and static-analysis limits apply."
+    },
+    {
+      "repo": "communicator",
+      "paths": [
+        "src",
+        "tests"
+      ],
+      "files": 61,
+      "rules": 4,
+      "diagnostics": [
+        {
+          "rule": "landmines-testing(no-fixed-sleep)",
+          "path": "tests/workspace.test.ts",
+          "line": 247
+        }
+      ],
+      "rawSha256": "103cde839de89dc513212d809e1114aac5ea4dbb1e94b865e8066e4cd68260fd",
+      "claim": "Selected source patterns only; exclusions and static-analysis limits apply."
+    },
+    {
+      "repo": "interface-craft",
+      "paths": [
+        "scripts",
+        "test"
+      ],
+      "files": 5,
+      "rules": 4,
+      "diagnostics": [],
+      "rawSha256": "aacf7518bdbcfd105cb87def6bded01436df54b4bf7f70619a299655a1182723",
+      "claim": "Selected source patterns only; exclusions and static-analysis limits apply."
+    },
+    {
+      "repo": "parallax-review",
+      "paths": [
+        "packages",
+        "tests"
+      ],
+      "files": 46,
+      "rules": 4,
+      "diagnostics": [],
+      "rawSha256": "a2bd52d78eaa2d716973fd6b6081be7b20622eac18b22e2b85c31b37f909d227",
+      "claim": "Selected source patterns only; exclusions and static-analysis limits apply."
+    }
+  ],
+  "communicatorAfterExplicitAllowance": {
+    "files": 61,
+    "diagnostics": 0,
+    "allowance": {
+      "no-fixed-sleep": {
+        "tests/workspace.test.ts": 1
+      }
+    },
+    "sourceTestChanged": false
+  }
+}

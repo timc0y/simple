@@ -72,6 +72,28 @@ These checks adapt PStack's [domain modeling](https://github.com/cursor/plugins/
 [design-space exploration](https://github.com/cursor/plugins/blob/93b00b89ef425a9c1bac0d0b317dfc49c930ac99/pstack/skills/principle-exhaust-the-design-space/SKILL.md)
 and [experience-first principle](https://github.com/cursor/plugins/blob/93b00b89ef425a9c1bac0d0b317dfc49c930ac99/pstack/skills/principle-experience-first/SKILL.md).
 
+## Explore when options converge
+
+When a consequential choice remains open and proposed solutions repeat the same
+mechanism, use one bounded verbalized-sampling pass. Supply the required outcome,
+observed constraints, existing owner, and previous or rejected approaches. Request
+a few structurally distinct candidates with estimated response probabilities
+relative to the wider answer space, including a less conventional plausible option.
+Keep the existing owner or platform path among the candidates when viable.
+
+Treat these numbers as uncalibrated estimates of response likelihood, never as
+evidence of correctness, feasibility or success. Do not rank by rarity or force
+extremely low probability thresholds. Keep settled decisions and obligations fixed.
+
+Separate generation from selection. Remove duplicates and constraint violations;
+compare the remaining options by user outcome, work left to own, failure consequences
+and independent proof. Choose the smallest design that satisfies the obligations
+and explain why the alternatives lose. Use a bounded check when a missing fact can
+settle the choice. Stop once resolved; routine corrections need no sampling pass.
+
+Source: [Verbalized Sampling](https://arxiv.org/html/2510.01171v1).
+This adapts an ideation technique; the paper does not establish architecture gains.
+
 ## Implementation ladder
 
 Before adding code, a dependency, an abstraction, a workflow, state, or another owner,

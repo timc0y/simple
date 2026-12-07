@@ -74,24 +74,37 @@ and [experience-first principle](https://github.com/cursor/plugins/blob/93b00b89
 
 ## Explore when options converge
 
-When a consequential choice remains open and proposed solutions repeat the same
-mechanism, use one bounded verbalized-sampling pass. Supply the required outcome,
-observed constraints, existing owner, and previous or rejected approaches. Request
-a few structurally distinct candidates with estimated response probabilities
-relative to the wider answer space, including a less conventional plausible option.
-Keep the existing owner or platform path among the candidates when viable.
+When a consequential choice remains open, use a bounded verbalized-sampling pass
+if the user asks for materially different directions or proposed solutions repeat
+the same mechanism. Supply the required outcome, observed constraints, existing
+owner and previous approaches. Distinguish obligations and settled decisions from
+incidental current choices; keep the former fixed. Retain the existing owner or
+platform path as a comparator when viable without making every alternative inherit
+its mechanism.
 
-Treat these numbers as uncalibrated estimates of response likelihood, never as
-evidence of correctness, feasibility or success. Do not rank by rarity or force
-extremely low probability thresholds. Keep settled decisions and obligations fixed.
-Keep the estimates in the working comparison unless the user asks to inspect them;
-they are not confidence badges or product metrics.
+Generate structurally distinct candidates and their estimated response probabilities
+together under that brief, including a plausible less conventional option. Describe
+each candidate's complete approach to the unresolved decision, not just its name:
+the owner, ordinary path and material tradeoff. A renamed wrapper around the same
+path is not another mechanism. Keep the batch small enough to inspect each candidate;
+an outline can settle a boundary choice without building multiple implementations.
+
+Define each probability as a generated estimate from 0 to 1 for that response under
+the brief across the wider answer space. Do not rescale the listed estimates merely
+to make the shortlist sum to 1.
+These estimates are uncalibrated and establish neither correctness, feasibility nor
+success. Do not rank by rarity or force extremely low probability thresholds. Keep
+the estimates in the working comparison unless the user asks to inspect them; they
+are not confidence badges or product metrics.
 
 Separate generation from selection. Remove duplicates and constraint violations;
-compare the remaining options by user outcome, work left to own, failure consequences
-and independent proof. Choose the smallest design that satisfies the obligations
-and explain why the alternatives lose. Use a bounded check when a missing fact can
-settle the choice. Stop once resolved; routine corrections need no sampling pass.
+compare the remaining options against the same obligations by user outcome, work
+left to own, failure consequences and independent proof. Choose the smallest design
+that satisfies them and explain the decisive tradeoff. If combining parts creates a
+different ownership or failure model, evaluate that complete design rather than
+assuming it inherits each candidate's advantages. Use a bounded check when a missing
+fact can settle the choice. Keep the existing approach if none improves it. Stop once
+resolved; routine corrections need no sampling pass.
 
 For interface choices, use [Interface Craft's exploration guidance](https://github.com/timc0y/interface-craft/blob/main/references/ai-workflows.md#explore-when-alternatives-converge)
 when available, then its ordinary contribution review. Exploration does not require

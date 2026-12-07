@@ -116,7 +116,8 @@ tasks. [Writing guidance](skills/simple/references/writing.md).
 
 ## Explore options and review interfaces
 
-When consequential options keep repeating the same mechanism, Simple can use a
+When you request materially different solutions, or consequential options keep
+repeating the same mechanism, Simple can use a
 bounded [verbalized-sampling pass](skills/simple/references/architecture.md#explore-when-options-converge),
 then choose by user outcome, ownership and proof. Estimated response probabilities
 are exploration aids, not confidence or success scores.

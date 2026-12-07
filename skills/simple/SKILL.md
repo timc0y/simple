@@ -160,7 +160,8 @@ Stop early only for a blocker the human alone can clear, and name it as the last
 - Prototypes, competing implementations or measured improvement: read `references/experiments.md`.
 - Dependent feature work, review follow-through, authorized release or safe pause:
   read `references/delivery.md` and `references/repository-work.md`.
-- Architecture or new abstractions: read `references/architecture.md`.
+- Architecture, new abstractions or structurally different solution options: read
+  `references/architecture.md`.
 - Decision research, package selection or learning from a reference implementation:
   read `references/research.md`. Use a brief lookup for a narrow question.
 - Compatibility, versioning, or migrations: read `references/compatibility.md`.

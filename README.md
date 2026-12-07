@@ -114,6 +114,21 @@ the decision it supports. Preserve constraints, recovery, proof, risks and unkno
 Avoid long generic introductions and architecture ceremony for straightforward writing
 tasks. [Writing guidance](skills/simple/references/writing.md).
 
+## Explore options and review interfaces
+
+When consequential options keep repeating the same mechanism, Simple can use a
+bounded [verbalized-sampling pass](skills/simple/references/architecture.md#explore-when-options-converge),
+then choose by user outcome, ownership and proof. Estimated response probabilities
+are exploration aids, not confidence or success scores.
+
+[Interface Craft](https://github.com/timc0y/interface-craft) owns interface composition
+and the ordinary review of what each visual or verbal layer contributes. Simple
+keeps requirements, implementation ownership, [copy fidelity](skills/simple/references/writing.md#interface-copy)
+and [verification](skills/simple/references/verification.md#ui-and-visual-equivalence).
+The [source decisions](research/README.md) distinguish the research evidence from
+practical design guidance. These methods live in the shared skill used by the host
+plugins; they add no mandatory brainstorming stage or new command.
+
 ## Add repository context
 
 A profile describes what an agent cannot safely infer from generic instructions:

@@ -123,5 +123,5 @@ Adapted from selected [Last30Days synthesis](https://github.com/mvanhorn/last30d
 [Scrapling acquisition](https://github.com/D4Vinci/Scrapling/blob/2998c9ebba52ef6116f0a483c7d2f21908250024/agent-skill/Scrapling-Skill/references/fetching/choosing.md),
 [Graphify extraction](https://github.com/Graphify-Labs/graphify/blob/480b61ed91cbc08177dc2c60caa9ffd6c9b95749/graphify/skills/codex/references/extraction-spec.md)
 and [REA evidence reuse](https://github.com/morluto/rea/blob/05be423acbdf3a56673bdbd3004e4b500c0f5217/.agents/skills/reverse-engineer-anything/references/evidence-workflows.md).
-The [adoption record](../../../research/ten-repositories-2026-11-17.md) states coverage
+The [adoption record](https://github.com/timc0y/simple/blob/main/research/ten-repositories-2026-11-17.md) states coverage
 and intentional differences. These tools are not required dependencies.

@@ -104,6 +104,22 @@ Use a diagram when it reduces explanation work; do not replace a requested walkt
 These forms adapt PStack's [bro](https://github.com/cursor/plugins/blob/93b00b89ef425a9c1bac0d0b317dfc49c930ac99/pstack/skills/bro/SKILL.md)
 and [teach](https://github.com/cursor/plugins/blob/93b00b89ef425a9c1bac0d0b317dfc49c930ac99/pstack/skills/teach/SKILL.md) workflows.
 
+### Interface copy
+
+Write from the person's task, available action and actual state. Keep implementation
+details when they change a decision, such as a verified privacy guarantee; remove
+prompt history and technical labels that do not help the reader. State the action
+directly instead of adding a slogan or a second sentence that repeats the control.
+Preserve consequential help, meaningful status and conditions when shortening.
+
+Use [Interface Craft's content guidance](https://github.com/timc0y/interface-craft/blob/main/references/content.md)
+when available. Check repeated copy at its shared owner and in representative rendered
+states; fewer words alone do not establish better understanding.
+
+This applies the user-purpose lesson from [LLM UI Smells](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb/3a763f1c06cd710e21c7d5966256ac6ac8809e2c)
+([supplied post](https://x.com/newsycombinator/status/2129609420149809417)). Treat its
+examples as prompts for inspection, not universal bans on styles or useful information.
+
 ### Prompts
 
 State the outcome, relevant context, hard constraints, authority boundary, required

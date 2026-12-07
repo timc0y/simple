@@ -75,16 +75,17 @@ pinned MSW rule accepts callbacks without checking that they throw; a clean resu
 cannot prove network isolation. Other aliases, nesting and dynamic behavior may
 escape static detection. Keep normal tests and checks. No model-quality claim follows.
 
-[Setup and allowance format](../../../README.md#optional-landmines-testing-checks) ·
-[Sources, reproduction and limits](../../../research/landmines-2026-11-17.md).
+[Setup and allowance format](https://github.com/timc0y/simple/blob/main/README.md#optional-landmines-testing-checks) ·
+[Sources, reproduction and limits](https://github.com/timc0y/simple/blob/main/research/landmines-2026-11-17.md).
 
 ## Rendered text evidence
 
 When interface wording, slot fit or repeated claims are part of the requested
-outcome, use Interface Craft's existing text-slot scanner if available. Discover
-its actual skill/checkout path; do not add a second collector to Simple. The
-scanner accepts explicit URLs, viewport dimensions, configured budgets and claim
-aliases and retains measurements separately from review candidates.
+outcome, use Interface Craft's content and layout guidance to decide what matters.
+Obtain measurements through the host browser or a verified project collector. Record
+its provider, URLs, viewport dimensions, supported checks and capture limitations.
+Keep measurements separate from review candidates; do not assume a design skill
+includes a scanner or add a second collector to Simple.
 
 Keep the exact report, capture identities, configuration, coverage omissions and
 failed captures. A completed process does not mean a complete site or journey was
@@ -96,8 +97,9 @@ repetition against the actual task and source. Recheck the affected rendered sta
 
 Parallax can import the report as candidate evidence. That import cannot complete
 readiness, supply missing images or establish a specialist's visual review. Preserve
-each skill's owner: Interface Craft measures the UI, Communicator handles approved
-voice/meaning evidence, and Parallax coordinates the product review.
+each skill's owner: the capture tool measures rendered UI, Interface Craft supplies
+design judgement, Communicator handles approved voice/meaning evidence, and Parallax
+coordinates the product review.
 
 ## Applying an external recommendation
 
@@ -106,8 +108,9 @@ version, the affected contract, and a check of the requested behaviour. Connect 
 rule to preconditions, action, expected and observed result, and evidence in the
 existing verification owner. A source read or clean partial scan cannot establish
 behavioural compliance. Mark untested claims explicitly. For browser-platform
-checks, use Interface Craft's focused modern-web reference when available and
-Parallax's existing evidence contract; preserve their state and screenshot needs.
+checks, read the current primary platform documentation and verify the host browser's
+capabilities. Apply relevant Interface Craft guidance and Parallax's existing evidence
+contract when available; preserve their state and screenshot needs.
 Do not install another workflow merely because the source demonstrates its own tool.
 
 ## Test-first work
@@ -158,6 +161,14 @@ Never change the baseline or tolerance merely to make the result pass.
 For a redesign, the approved intent is the target; pixel equality with the old design is not the goal.
 Exercise keyboard use, focus, accessible names and important interactions alongside visual checks.
 A screenshot does not prove submission, persistence or recovery.
+
+For design quality, use [Interface Craft's contribution review](https://github.com/timc0y/interface-craft/blob/main/references/design.md#review-what-each-layer-contributes)
+with real content and state. Record the observed element, its effect on the person's
+task, the responsible owner and the justified change. A familiar style, a matching
+UI smell or an unusual option is not evidence of a defect or improvement by itself.
+Preserve meaningful identity, persistent statuses and decision-relevant technical
+information. Use conditional exploration only when the design choice remains open;
+routine review does not require generating alternatives.
 
 ## Keep proof current
 

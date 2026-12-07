@@ -51,5 +51,5 @@ during rollout, or an external consumer queries it. Establish that consumer and
 deployment constraint before choosing a bounded compatibility migration.
 
 This example retains the useful Ponytail distinction from the
-[historical comparison](../../../evals/results/2026-08-22-skill-interaction/README.md).
+[historical comparison](https://github.com/timc0y/simple/blob/main/evals/results/2026-08-22-skill-interaction/README.md).
 It illustrates the decision; it is not a new evaluation result.

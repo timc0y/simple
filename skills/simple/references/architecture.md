@@ -84,6 +84,8 @@ Keep the existing owner or platform path among the candidates when viable.
 Treat these numbers as uncalibrated estimates of response likelihood, never as
 evidence of correctness, feasibility or success. Do not rank by rarity or force
 extremely low probability thresholds. Keep settled decisions and obligations fixed.
+Keep the estimates in the working comparison unless the user asks to inspect them;
+they are not confidence badges or product metrics.
 
 Separate generation from selection. Remove duplicates and constraint violations;
 compare the remaining options by user outcome, work left to own, failure consequences
@@ -91,8 +93,14 @@ and independent proof. Choose the smallest design that satisfies the obligations
 and explain why the alternatives lose. Use a bounded check when a missing fact can
 settle the choice. Stop once resolved; routine corrections need no sampling pass.
 
-Source: [Verbalized Sampling](https://arxiv.org/html/2510.01171v1).
-This adapts an ideation technique; the paper does not establish architecture gains.
+For interface choices, use [Interface Craft's exploration guidance](https://github.com/timc0y/interface-craft/blob/main/references/ai-workflows.md#explore-when-alternatives-converge)
+when available, then its ordinary contribution review. Exploration does not require
+choosing the most unusual option or adding visual detail to the selected one.
+
+Sources: [Verbalized Sampling, v1](https://arxiv.org/html/2510.01171v1) and the
+[supplied practitioner article](https://x.com/nurijanian/status/2064318697431560232).
+The paper studies language-task diversity; the article applies it to product work.
+This adoption does not establish architecture or interface-quality gains.
 
 ## Implementation ladder
 

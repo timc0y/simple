@@ -154,6 +154,9 @@ Stop early only for a blocker the human alone can clear, and name it as the last
 - Type design, state variants or trust-boundary validation: read `references/types.md`.
 - History recovery, repeated working conventions or skill improvement: read `references/learning.md`.
 - Product verification, Codehygiene checks, test-first work or visual parity: read `references/verification.md`.
+- Product interface composition, hierarchy, copy or visual refinement: use Interface
+  Craft when available. Keep requirements, ownership and proof with Simple; let the
+  design specialist judge the interface in its actual content and states.
 - Prototypes, competing implementations or measured improvement: read `references/experiments.md`.
 - Dependent feature work, review follow-through, authorized release or safe pause:
   read `references/delivery.md` and `references/repository-work.md`.

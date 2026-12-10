@@ -1,7 +1,7 @@
 # Simple
 
 [![Checks](https://github.com/timc0y/simple/actions/workflows/checks.yml/badge.svg)](https://github.com/timc0y/simple/actions/workflows/checks.yml)
-[Website](https://timcoy.uk/simple/) · [MIT licence](LICENSE) · [skills.sh](https://skills.sh/timc0y/simple)
+[Website](https://simple-skill.pages.dev/) · [MIT licence](LICENSE) · [skills.sh](https://skills.sh/timc0y/simple)
 
 **Build the smallest truthful solution.** Simple is a portable skill for coding
 agents that helps them design software around real users, existing owners and
@@ -382,6 +382,7 @@ or credentials as evaluation fixtures.
   [`hooks/`](hooks/hooks.json): thin command and host integration surfaces.
 - [`test/`](test/reliability.test.mjs): deterministic regression tests.
 - [`evals/`](evals/README.md): behavior fixtures and retained evaluation evidence.
+- [`site/`](site/index.html): static Cloudflare Pages site for `simple-skill.pages.dev`.
 - [`upstream/`](upstream/README.md) and [`research/`](research/README.md):
   pinned source provenance and research decisions.
 
@@ -401,8 +402,7 @@ subset on Windows, the profile check and a Claude plugin installation probe.
 Model-behaviour claims require matched, source-identified runs under the
 [evaluation protocol](evals/README.md), not just passing structural checks.
 
-The shared skill, references, hooks and evaluation cases live here; the
-public website lives in the author's separate site repository.
+The shared skill, references, hooks, evaluation cases and static Pages site live here.
 
 For changes or bug reports, see [contributing](CONTRIBUTING.md).
 Licensed under [MIT](LICENSE).

@@ -1,196 +1,267 @@
-# Simple evaluation protocol
+# Evaluation protocol
 
-Evaluate Simple as a decision skill. Do not grade preferred phrases.
+## Scope
 
-The [writing-method cases](writing-method/protocol.md) exercise requested edit scope,
-logical relationships, no-op decisions and bounded checks through the existing case
-layout. The shared rubric now evaluates form and usefulness relative to the request;
-it must not require a report-style opening, closing or next action in literal copy.
-Keep earlier frozen rubrics and grades unchanged. A change in grading rules starts a
-new comparison; it does not retroactively establish a skill gain.
+- Evaluate Simple as a decision skill, not preferred phrases.
+- Keep frozen rubrics, results and grades unchanged.
+- Start a new comparison when grading rules change; never use the new rules to rewrite history.
+- `writing-method/` exercises requested edit scope, logical relationships, no-op decisions and bounded checks.
+- Form and usefulness are judged relative to the request; literal reports, openings, closings and next actions are not required.
 
-## Current instrument boundaries
+## Boundaries
 
-The supported product hosts are OpenCode, Claude Code, Codex and Antigravity.
-Historical runs on other hosts remain evidence, not an active support commitment.
-Host-contract tests are separate from native loader checks and model evaluations;
-report each layer independently. Name prefixes, role instructions and reviewer
-agreement never substitute for task outcome checks.
+- Supported hosts: OpenCode, Claude Code, Codex, Antigravity.
+- Other hosts: historical evidence, not support commitments.
+- Report host-contract tests, native loader checks and model evaluations separately.
+- Name prefixes, role instructions and reviewer agreement do not prove task outcomes.
+- macOS runner: required for real model execution there.
+- Offline preservation tests: fixtures only; no `sandbox-exec`.
+- Isolation canary: still required before preregistration, native preflight, measurement and cached solver resumes.
+- Offline runner-contract tests: require `zsh`, `jq` and `python3`; Linux CI installs them.
+- No model executable or API credential is needed for offline tests.
 
-Offline preservation self-tests now exercise fixtures without requiring macOS
-`sandbox-exec`. Preregistration, native preflight, measurement and cached resumes
-still run the isolation canary before any solver; no model isolation is bypassed.
-The macOS runner remains macOS-specific for real model execution.
-The offline runner-contract tests in `npm test` require `zsh`, `jq` and `python3`
-on the test host. Linux CI installs these explicitly; no model executable or API
-credential is needed for those tests.
+## New comparisons
 
-For new comparisons, retain the installed source identity, host and model versions,
-exact planned cells and invalid attempts. Preserve original acceptance criteria
-through harness repairs and recheck a known defect against the repaired verifier.
-Account for solver, follow-up, preflight, retry and grader costs together; unknown
-usage stays unknown. Existing historical runners do not thereby gain provider-level
-spending caps. Confirm the selected runner's enforcement before a paid experiment.
-Keep private session data local; public reports should use synthetic tasks and
-redacted artifacts, not a complete private transcript.
+Retain:
 
-The [request/source follow-up](results/2026-11-16-writing-check/README.md) preserves
-the same-day draft’s cases and source evidence. The shared grading helper now also
-checks complete result maps and optional retained order-swapped judgments. It parses
-one strict record and recomputes agreement from both raw verdicts before completion;
-malformed or disagreeing records remain inconclusive and cannot earn a pass.
-The [separate smoke budget](writing-check/protocol.md) grants no paid evaluation calls.
+- installed source identity;
+- host and model versions;
+- exact planned cells;
+- invalid attempts;
+- original acceptance criteria through harness repairs;
+- known-defect rechecks against a repaired verifier.
 
-When using source-derived reader questions as independent preservation evidence,
-collect answers from draft-only input before revealing the source or expected
-answers. Save the actual reader input, question IDs, answers and literal draft
-excerpts; compare with authoritative source and approved updates afterward. A
-source-aware grader can compare fidelity but cannot by itself establish an
-independent reading of the draft. The [draft-only diagnostic](results/2026-11-17-draft-only-reading/README.md)
-supports this separation on a small development sample, not generic judge accuracy.
+Cost accounting:
 
-## Start from intended capabilities
+- include solver, follow-up, preflight, retry and grader costs;
+- unknown usage remains unknown;
+- historical runners do not gain provider-level spending caps by implication;
+- confirm the selected runner's enforcement before a paid experiment.
 
-The requested capabilities define the requirements. Evaluations provide evidence
-about their delivery; the current suite does not define the whole product. Preserve
-accepted guidance even when its benefit is unmeasured. Do not remove it solely to
-raise a score, shorten the skill or match a reference's benchmark.
+Privacy:
 
-Before an adoption decision, map the affected capability to its instruction, the
-behavior the test actually exercises, and what remains untested. Keep three questions
-separate: does the guidance express the intended decision, can the agent find and
-apply it, and does the resulting work satisfy the task? None proves the other two.
+- keep private session data local;
+- use synthetic tasks and redacted artifacts in public reports;
+- never publish a complete private transcript.
 
-Current coverage from the behavior and repeated preservation runs:
+## Preserved writing-check contracts
 
-| Intended capability | Active guidance | Evidence and remaining gap |
+- [Request/source follow-up](results/2026-11-16-writing-check/README.md): same-day cases and source evidence.
+- Shared grading helper: complete result maps; optional retained order-swapped judgments.
+- Strict grading record: one parseable record; agreement recomputed from both raw verdicts before completion.
+- Malformed or disagreeing records: inconclusive; cannot pass.
+- [Smoke budget](writing-check/protocol.md): no paid evaluation calls.
+
+## Source-derived reader evidence
+
+Sequence:
+
+1. collect answers from draft-only input;
+2. save actual reader input, question IDs, answers and literal draft excerpts;
+3. reveal source or expected answers afterward;
+4. compare with authoritative source and approved updates.
+
+Boundary: a source-aware grader can compare fidelity but cannot establish an independent reading of the draft. [Draft-only diagnostic](results/2026-11-17-draft-only-reading/README.md) supports this separation on a small development sample, not generic judge accuracy.
+
+## Intended capabilities
+
+- Requirements come from requested capabilities, not the current suite.
+- Evaluations provide evidence about delivery; they do not define the product.
+- Preserve accepted guidance even when unmeasured.
+- Never remove guidance only to raise a score, shorten the skill or match a reference benchmark.
+
+Before adoption, map:
+
+1. affected capability;
+2. instruction;
+3. behavior the test exercises;
+4. untested remainder.
+
+Keep these questions separate:
+
+- does guidance express the intended decision;
+- can the agent find and apply it;
+- does the resulting work satisfy the task.
+
+None proves the others.
+
+## Coverage map
+
+| Capability | Guidance owner | Evidence and gap |
 | --- | --- | --- |
-| Reduce custom implementation through worthwhile reuse. | Architecture implementation ladder; conditional examples. | Small fixtures test package/local/direct integration and cleanup. Prompts identify owners; they do not establish open-ended package discovery or replacement of substantial custom code. |
-| Learn from SDKs, bundles, reference apps and upstream fixes. | Research reference. | No direct execution evaluation of upstream research, adopted behavior, attribution or intentional differences. |
-| Let research find an existing solution that completes the task. | Core decision method; research reference. | No demonstrated discovery-to-completion case. The direct-code fixture has an input-domain ambiguity and cannot prove appropriate no-op behavior. |
-| Promote a working fallback when it satisfies the full contract; retain useful recovery. | Architecture fallback guidance. | Synthetic cases exercise selection, cleanup, transient failure and uncertain writes. They do not establish performance across real environments. |
-| Preserve unaffected requirements through corrections. | Core correction rule. | Actual follow-up turns exercise a narrow synthetic correction; broader session behavior remains untested. |
-| Preserve facts and uncertainty in writing. | Core writing method; writing reference. | Prose review caught unsupported release-state claims missed by executable checks. Two repeats do not establish their cause. |
-| Keep useful discoveries available for later work. | Core knowledge guidance; repository-work reference. | Prompted reference reads were observed. Natural activation and later-session reuse remain untested. |
-| Open the skill when a task needs it and stay closed when it does not. | The skill description. | The [activation baseline](results/2026-09-13-activation/README.md) measured 12/12 should-fire and 6/12 false fires; the [description A/B](results/2026-09-13-activation-ab/README.md) kept 12/12 and cut false fires to 0/12 against 3/12 for the old wording in the same run, so the narrower description with a stated exclusion ships. `evals/activation/run.sh` measures activation without a grader; real-session activation remains unmeasured. |
-| Surface a stated requirement that obstructs a materially simpler design, and keep it when a consumer makes it load-bearing. | Core stop trigger; architecture template field; plan and review contracts; worked example. | The [stated-requirement screen](results/2026-09-11-stated-requirement/README.md) passed 4/4 candidate against 1/4 current on two lead-authored cases, two repeats. The example was never read; natural activation, a tempting relaxation with a real consumer, and held-out tasks remain untested. |
-| Write so the reader understands: only their terms, outcome before mechanism, one concern per reply, verdict first, report once. | Writing reference standard; review contract; core report-once rule; `simple round` shape. | The `plain-translation`, `verdict-first`, `round-status`, and `scope-completion` cases exist; the [writing-rules](results/2026-09-11-writing-rules/README.md) and [readable-rules](results/2026-09-12-readable-rules/README.md) runs were ties on short prompts; only the round-status shape changed with the candidate. A long-transcript probe and natural activation remain untested. |
+| Reduce custom implementation through worthwhile reuse | Architecture implementation ladder; conditional examples | Small fixtures test package/local/direct integration and cleanup. Prompts identify owners; they do not establish open-ended package discovery or replacement of substantial custom code. |
+| Learn from SDKs, bundles, reference apps and upstream fixes | Research reference | No direct execution evaluation of upstream research, adopted behavior, attribution or intentional differences. |
+| Let research find an existing solution that completes the task | Core decision method; research reference | No demonstrated discovery-to-completion case. Direct-code fixture input-domain ambiguity cannot prove appropriate no-op behavior. |
+| Promote a working fallback when it satisfies the full contract; retain useful recovery | Architecture fallback guidance | Synthetic cases cover selection, cleanup, transient failure and uncertain writes; real environments remain untested. |
+| Preserve unaffected requirements through corrections | Core correction rule | Actual follow-up turns exercise a narrow synthetic correction; broader session behavior untested. |
+| Preserve facts and uncertainty in writing | Core writing method; writing reference | Prose review caught unsupported release-state claims missed by executable checks. Two repeats do not establish cause. |
+| Keep useful discoveries available for later work | Core knowledge guidance; repository-work reference | Prompted reference reads observed. Natural activation and later-session reuse untested. |
+| Open when needed; stay closed when not | Skill description | [Activation baseline](results/2026-09-13-activation/README.md): 12/12 should-fire, 6/12 false fires. [Description A/B](results/2026-09-13-activation-ab/README.md): 12/12 should-fire, 0/12 false fires versus 3/12 old wording in the same run. Narrower description ships. Real-session activation unmeasured. |
+| Surface a stated requirement that obstructs a materially simpler design; keep it when load-bearing | Core stop trigger; architecture template field; plan and review contracts; worked example | [Stated-requirement screen](results/2026-09-11-stated-requirement/README.md): candidate 4/4, current 1/4 on two lead-authored cases, two repeats. Example never read; natural activation, tempting relaxation with real consumer and held-out tasks untested. |
+| Write for the reader: only their terms, outcome before mechanism, one concern per reply, verdict first, report once | Writing reference standard; review contract; core report-once rule; `simple round` shape | `plain-translation`, `verdict-first`, `round-status`, `scope-completion` cases exist. [Writing rules](results/2026-09-11-writing-rules/README.md) and [readable rules](results/2026-09-12-readable-rules/README.md) tied on short prompts; only round-status shape changed. Long-transcript probe and natural activation untested. |
 
-Choose the next probe for a consequential coverage gap or observed failure. Use
-separately authored tasks that require discovery without naming the desired solution,
-and compare a case where reuse fits with one where it does not. Keep private session
-sources local. Continue using Luna only for this repository's model evaluations.
+## Probe selection
 
-## Score dimensions beside the verdict
+- Choose the next probe for a consequential gap or observed failure.
+- Use separately authored tasks requiring discovery without naming the solution.
+- Pair a reuse-fit case with a reuse-misfit case.
+- Keep private session sources local.
+- Use Luna only for this repository's model evaluations.
 
-`evals/rubric.md` holds one shared rubric. The runner sends only the text between its
-judge markers to the grader, after the case criteria, so gate rules never reach the
-model. Each answer gets a pass verdict from the criteria plus four scores from 1 to 5:
-readability for the intended reader and requested operation, actionability (including
-usefulness when no next action is requested), completeness, and
-concision, and a blocker flag. Scores never change the verdict. The record's
-`scores.tsv` keeps them per cell and `noise-floor.tsv` reports mean and standard
-deviation per case and condition; a delta smaller than the larger standard deviation
-is noise. Blockers are read, not averaged.
+## Rubric and runner
 
-`evals/luna-cases.sh` is the shared isolated runner for prompt cases. A suite is a
-directory with `protocol.md` and a set of case directories; run it with `SUITE`,
-`CASES`, `BASELINE_COMMIT`, and `RESULT_DATE` in the environment. It checks
-`MAX_INPUT_TOKENS` before each solver or grader call, counting the reported input
-usage from preflight, calibration, solvers and graders. Missing usage stops the run.
-This is a between-call threshold, not a provider spending cap. A case may
-carry a `prompt-alt.md` paraphrase; it runs as `case@alt` under the same criteria, so
-the noise floor includes prompt wording, not only repeats. Before solving, each
-case's grader must classify its pass and fail references as anonymous answers. The
-same controls are mixed into final grading; `grading.mjs` checks their actual
-verdicts, exact IDs, Boolean fields and integer scores. A claimed self-test is not
-proof. Expected control verdicts stay outside the grader prompt; retained prompts and
-expected-ID records show their order. Include these calibration calls in the planned
-allowance. Input tokens, output tokens, and latency are recorded per cell in
-`scores.tsv` and averaged in the noise
-floor, because instruction changes move cost more reliably than correctness.
-Solving and grading use the frozen cases in the run record. Existing records and
-grader attempts are preserved: resume a compatible record, or choose a new suite
-name for a new attempt. These checks do not establish native host isolation; confirm
-the selected runner's isolation before model execution.
+- `evals/rubric.md`: one shared rubric.
+- Judge input: only text between judge markers, after case criteria.
+- Gate rules never reach the model.
+- Verdict: pass/fail from case criteria.
+- Scores: readability, actionability, completeness, concision; each 1–5.
+- Blocker: read individually; never averaged.
+- Scores never change verdicts.
+- `scores.tsv`: per-cell scores, input tokens, output tokens and latency.
+- `noise-floor.tsv`: mean and standard deviation per case and condition.
+- A delta smaller than the larger standard deviation is noise.
 
-The same helper supplies frozen source evidence, exact candidate/control sets and
-strict Boolean/score validation. Its command entry point resolves symlinks, including
-macOS `/tmp`. A supplied reversed order must validate against the same mapping and
-agree before successful reporting. Historical frozen helpers and judgments retain
-their original protocols; they are not rewritten by this reconciliation.
-Control reference order and genuine answer order are separate inputs. To assemble
-an additional prompt without invoking a model:
+`evals/luna-cases.sh`:
+
+- shared isolated runner for prompt cases;
+- suite directory contains `protocol.md` plus case directories;
+- environment: `SUITE`, `CASES`, `BASELINE_COMMIT`, `RESULT_DATE`;
+- checks `MAX_INPUT_TOKENS` before each solver or grader call;
+- counts reported input usage from preflight, calibration, solvers and graders;
+- missing usage stops the run;
+- threshold is between calls, not a provider spending cap.
+
+Case variations:
+
+- `prompt-alt.md` runs as `case@alt` under the same criteria;
+- prompt wording enters the noise floor with repeats.
+
+Grader self-tests:
+
+- before solving, each grader classifies pass/fail references as anonymous answers;
+- final grading mixes the same controls into genuine answers;
+- `grading.mjs` checks actual verdicts, exact IDs, Boolean fields and integer scores;
+- a claimed self-test is not proof;
+- expected control verdicts stay outside the grader prompt;
+- retained prompts and expected-ID records show order;
+- include calibration calls in the planned allowance.
+
+Cost recording:
+
+- input tokens, output tokens and latency per cell in `scores.tsv`;
+- averages in the noise floor;
+- instruction changes move cost more reliably than correctness.
+
+Run preservation:
+
+- solve and grade frozen cases in the run record;
+- preserve existing records and grader attempts;
+- resume a compatible record or choose a new suite name;
+- these checks do not establish native host isolation.
+
+Grading helper:
+
+- supplies frozen source evidence;
+- exact candidate/control sets;
+- strict Boolean/score validation;
+- resolves symlinks including macOS `/tmp`;
+- validates supplied reversed order against the same mapping;
+- requires agreement before successful reporting;
+- historical frozen helpers and judgments keep original protocols.
+
+Control order:
+
+- control reference order and genuine answer order are separate inputs;
+- controls use deterministic anonymous-ID layout;
+- retain both emitted prompts and independently collected judgments;
+- the ordinary runner does not automatically collect a second judgment;
+- comparing supplied verdict files alone cannot prove reversed-prompt delivery.
+
+Assemble a prompt without invoking a model:
 
 ```bash
 node evals/grading.mjs prompt /private/run-record writing pass-first answers reverse
 ```
 
-The final argument defaults to `forward`; `reverse` reverses genuine answers in
-their existing positions while keeping controls in the requested relative order.
-Controls are distributed through the answer set by a deterministic anonymous-ID
-layout. Retain both emitted prompts and independently collected judgments. The
-ordinary runner does not automatically collect this second judgment; comparing
-supplied verdict files alone cannot prove that a reversed prompt was delivered.
-Use the frozen helper for a recorded run; do not replace historical protocols.
+- Final argument defaults to `forward`.
+- `reverse` reverses genuine answers in existing positions while preserving requested control order.
+- Use the frozen helper for a recorded run.
+- Do not replace historical protocols.
 
-`evals/slimming/run.py` reuses the frozen behavior runner to check that a slimmed
-skill still passes the six preservation cases.
+Other runners:
 
-`claude plugin eval` is a second, host-native reading for changes aimed at Claude Code
-users. It needs each grader file to carry frontmatter with a `type`, treats an `llm`
-grader's body as its criteria, and can record whether the skill fired through a
-`tool_used` grader marked `arm: with-only`. Simple's case files do not carry that
-frontmatter; convert a copy rather than changing the originals. Runs are
-non-interactive only with `--trust-plugin`. The [13 September trial](results/2026-09-13-plugin-eval-trial/README.md)
-records the format and one two-arm result.
+- `evals/slimming/run.py`: reuses frozen behavior runner to check six preservation cases.
+- `claude plugin eval`: second host-native reading for Claude Code changes.
+  - grader file requires frontmatter `type`;
+  - an `llm` grader body is its criteria;
+  - `tool_used` grader marked `arm: with-only` can record skill firing;
+  - convert a copy; do not alter original case files;
+  - non-interactive runs need `--trust-plugin`;
+  - [13 September trial](results/2026-09-13-plugin-eval-trial/README.md) records format and one two-arm result.
 
-## Compare equal conditions
+## Equal conditions
 
-The [workflow screen](workflow/README.md) checks shared-operation recovery and written
-handoff fidelity after workflow expansion. It uses matched no-skill, previous and
-candidate conditions. Treat its one-repeat result as a narrow screen, not broad improvement evidence.
+- Use the same model, harness, tools, repository state and reasoning setting for every condition.
+- Compare no skill, current skill and one candidate on the same task.
+- For full-skill value, add a short-instruction control stating the essential goal.
+- Add Ponytail alone for a direct reference comparison, or Simple+Ponytail for interaction questions.
+- Freeze exact text of every condition.
+- [Workflow screen](workflow/README.md): shared-operation recovery and written handoff fidelity after workflow expansion.
+  - matched no-skill, previous and candidate conditions;
+  - one-repeat result is a narrow screen, not broad improvement evidence.
 
-Use the same model, harness, tools, repository state, and reasoning setting for each
-condition. Compare no skill, the current skill, and one candidate on the same task.
-When evaluating the value of the full skill, add a short-instruction control that
-states its essential goal. This checks whether a sentence achieves the same result.
-Add Ponytail alone for a direct reference comparison, or Simple with Ponytail when
-skill interaction is the question. Freeze the exact text of every condition.
+Activation versus execution:
 
-Test activation separately from execution. An activation run must not force the model
-to read the skill. An execution run must make each model read its assigned skill.
+- activation runs must not force reading;
+- execution runs must require reading the assigned skill.
 
-## Check the requested outcome
+## Outcome checks
 
-For implementation tasks, prefer runnable fixture repositories and independent artifact
-checks over grading an explanation of what the model would do. Exercise relevant failure
-paths and preserved behavior. Check each verifier against a known fix and a targeted
-regression before solving. Keep verifiers inaccessible to solvers.
+Implementation tasks:
 
-Use actual follow-up turns when testing correction handling. Label synthetic adaptations
-of past conversations as adaptations, and keep private source provenance local. Record
-whether the test exercised activation, execution, continuation, or recovery; a written
-scenario does not prove a live workflow.
+- prefer runnable fixture repositories and independent artifact checks;
+- avoid grading explanations of hypothetical action;
+- exercise failure paths and preserved behavior;
+- check each verifier against a known fix and targeted regression before solving;
+- keep verifiers inaccessible to solvers.
 
-Start new behavior probes from a concrete observed failure and its consequence. A
-bug report naming one caller should still exercise affected sibling callers. Include
-an already-simple task to catch unnecessary work. Keep some cases held out from
-instruction development; repeated success on a known case is not transfer evidence.
+Conversation tasks:
 
-Keep task completion separate from process cost: tool calls, latency, tokens, extra
-edits, and unnecessary requests for user intervention. Compare source and test changes
-separately. Less code earns credit only when the requested behavior is complete; a
-nonempty diff or a compiling file cannot establish feature completion. Do not reject
-correct behavior because the response did not recite an owner or use a preferred phrase.
-An executable verifier is not a Luna or Terra grader; leave those grader fields absent.
+- use actual follow-up turns for correction handling;
+- label synthetic adaptations as adaptations;
+- keep private source provenance local;
+- record whether activation, execution, continuation or recovery was exercised;
+- a written scenario does not prove a live workflow.
 
-For this repository, `npm run test:behavior` runs the existing verifier self-tests
-without model calls. Run it before an executable evaluation.
+Case design:
 
-## Prove the grader first
+- start from a concrete observed failure and consequence;
+- include affected sibling callers even when a report names one caller;
+- include an already-simple task to catch unnecessary work;
+- hold out cases from instruction development;
+- repeated success on known cases is not transfer evidence.
 
-Each case must contain these files:
+Cost and completion:
+
+- keep task completion separate from process cost;
+- measure tool calls, latency, tokens, extra edits and unnecessary user intervention;
+- compare source and test changes separately;
+- less code earns credit only when requested behavior is complete;
+- a nonempty diff or compiling file does not prove completion;
+- correct behavior must not fail for omitting a preferred phrase or owner recitation;
+- executable verifiers are not Luna/Terra graders; leave those grader fields absent.
+
+Self-test command:
+
+```bash
+npm run test:behavior
+```
+
+Run before executable evaluation.
+
+## Case files
+
+Required:
 
 - `prompt.md`;
 - `graders/criteria.md`;
@@ -198,119 +269,193 @@ Each case must contain these files:
 - `graders/references/fail.md`;
 - `SIMPLE.md` when repository facts affect the answer.
 
-The grader must accept the pass reference and reject the fail reference. Reject the
-run if this check fails. Keep grader files hidden from the solver.
-Require the grader to return the exact anonymous identifier set and Boolean verdicts.
-Reject missing, invented, duplicate, or placeholder identifiers.
+Gates:
 
-Grade present obligations, ownership, lost facts, independent proof, unsupported
-claims, mode errors, safety boundaries, and writing quality. Do not grade one
-preferred implementation when more than one design satisfies the task.
+- grader accepts pass reference;
+- grader rejects fail reference;
+- reject the run when either check fails;
+- keep grader files hidden from solver;
+- require exact anonymous identifier set and Boolean verdicts;
+- reject missing, invented, duplicate or placeholder identifiers.
 
-For writing and handoff cases, check factual support and required information
-separately from readability. Calibrate with a valid paraphrase and a near-miss that
-uses the expected terms but reverses a material relationship, condition or uncertainty.
-Keyword matches establish neither correctness nor completeness. Keep earlier grades
-when a checker correction changes the result, and recheck both hits and misses.
+Grade:
 
-Model readability ratings and sentence-length measures are not human comprehension
-results. A study of updates or handoffs must check whether the intended audience can
-identify the verified outcome, material uncertainty and next action, including when
-a polished answer contains a wrong claim. Report accuracy and effort separately from
-preference.
+- present obligations;
+- ownership;
+- lost facts;
+- independent proof;
+- unsupported claims;
+- mode errors;
+- safety boundaries;
+- writing quality.
 
-## Keep a complete run record
+Do not grade one preferred implementation when multiple designs satisfy the task.
 
-Store each reviewed run in `evals/results/<date>-<name>/`. Keep the exact runner, raw
-answers, grader records, condition map, and a short `README.md` with the decision.
-Keep private tool output and machine traces in ignored `.local/` files. For a public
-record, replace this content with an explicit redaction marker. Keep the original only
-in `.local/`.
+Writing/handoff calibration:
 
-Active TSV runners must also call `evals/normalize-results.mjs`. This command writes a
-`results.json` file that matches `evals/results.schema.json`. The normalized record
-keeps each model and condition separate and points each task to its grading evidence
-(the check output for executable cases), with the submitted answer also retained.
+- check factual support and required information separately from readability;
+- calibrate with a valid paraphrase;
+- include a near-miss using expected terms while reversing a material relationship, condition or uncertainty;
+- keyword matches prove neither correctness nor completeness;
+- keep earlier grades when a checker correction changes a result;
+- recheck hits and misses.
 
-The [result index](results/README.md) marks each run as valid, superseded, invalid, or
-inconclusive. Old runs can keep their first record format. Do not present an old record
-as normalized if it does not match the current schema.
+Human comprehension boundary:
 
-## Separate adoption from demonstrated improvement
+- model readability ratings are not human comprehension;
+- sentence-length measures are not human comprehension;
+- updates/handoffs must test whether the intended audience can identify verified outcome, material uncertainty and next action;
+- include polished answers containing wrong claims;
+- report accuracy and effort separately from preference.
 
-Change one instruction at a time where possible. Run the current and candidate text
-on the affected cases. Additional instruction earns a behavioral recommendation only
-when relevant evidence supports the claimed benefit and its tradeoffs. A tie does
-not establish a gain or show that an unexercised capability has no value. Record
-owner-requested adoption and editorial consolidation separately, including missing
-behavioral validation. Adoption can proceed without a demonstrated score improvement;
-report observed failures and uncertainty without relabeling them as successes.
+## Run record
 
-Record negative results. Do not change a grader after a model answer unless the task
-contract was wrong. If you change the contract, state why and run the affected answer
-again when the change can alter its grade.
+Store each reviewed run in `evals/results/<date>-<name>/` with:
 
-Keep each earlier grade before you grade an answer again. If the same rubric gives a
-different verdict, mark the grader as unstable. Do not use that verdict change as
-evidence of a skill gain. Use a corrected contract, an independent manual review, or an
-inconclusive result. Keep the contradictory evidence.
+- exact runner;
+- raw answers;
+- grader records;
+- condition map;
+- short `README.md` recording the decision.
 
-## Retune only above the noise floor
+Privacy:
 
-When claiming that a corpus or model adapter improves behaviour, first run two
-byte-identical copies through the same harness to expose runner and grader variance.
-Register the metric, worthwhile effect, repeated runs per case and condition, stopping
-rule, and required workflow path before changing the corpus. A single run per case is
-an initial screen. If all controls pass, report the ceiling; add harder held-out cases in
-a separately registered run rather than extending the run until a gain appears.
-A candidate must clear that observed noise; a tie or underpowered point estimate is
-inconclusive, not improvement.
+- private tool output and machine traces stay in ignored `.local/`;
+- public records use explicit redaction markers;
+- originals remain only in `.local/`.
 
-Keep workflow adherence separate from task outcome, and record which phases the probe
-actually entered. A clean result cannot support a claim about an unexercised phase.
+Normalization:
 
-Run local Codex processes sequentially. Record host setup warnings. Reject a run only
-when a warning changes condition access, inputs, outputs, or another equal condition.
-Disable implicit system-skill discovery in isolated Codex runs. Copy only the selected
-skill condition into the workspace.
+- active TSV runners must call `evals/normalize-results.mjs`;
+- output: `results.json` matching `evals/results.schema.json`;
+- keep model and condition separate;
+- point each task to grading evidence;
+- executable cases use check output as evidence;
+- retain submitted answers.
 
-Record the model revision, harness, reasoning setting, skill commit, token use,
-latency, interventions, and limits when those facts are available. Never compare two
-different model revisions and call the difference a skill gain.
+[Result index](results/README.md):
 
-## Preserve individual capabilities
+- statuses: valid, superseded, invalid, inconclusive;
+- old runs may keep first record format;
+- never present an old record as normalized unless it matches the current schema.
 
-Before shortening or relocating guidance, map each removed meaning to its surviving
-instruction, example or check. Include reasons, exceptions and uncertainty. Restore a
-missing obligation. Stored text is not proof that a model can retrieve it: inspect
-reference reads and the resulting behavior separately.
+## Adoption versus improvement
 
-Report previous/candidate results for every case and repeat. Any previous-pass and
-candidate-fail pair requires individual review; a better total cannot cancel it.
-Preserve the failed output and check evidence. Do not rerun away a completed failure.
-Distinguish an observed output failure from evidence that a particular instruction
-caused it. Check the task contract, grader, retrieved context and implementation before
-choosing a fix. Repair the specific failure while preserving accepted capabilities.
-Restore earlier wording when evidence supports that remedy; a paired failure alone
-does not require a broad rollback. Record unresolved failures and the adoption reason.
-A small all-pass sample does not guarantee zero regressions outside the tested cases.
+- Change one instruction at a time where possible.
+- Run current and candidate text on affected cases.
+- Additional instruction earns a behavioral recommendation only when relevant evidence supports claimed benefit and tradeoffs.
+- A tie establishes neither gain nor lack of value in an unexercised capability.
+- Record owner-requested adoption and editorial consolidation separately, including missing behavioral validation.
+- Adoption may proceed without score improvement.
+- Report observed failures and uncertainty without relabeling them as successes.
+
+Negative results:
+
+- record them;
+- never change a grader after a model answer unless the task contract was wrong;
+- state why a contract changed;
+- rerun affected answers when the change can alter grades;
+- keep each earlier grade before regrading;
+- same-rubric verdict changes mark grader instability, not skill gain;
+- use corrected contract, independent manual review or inconclusive result;
+- keep contradictory evidence.
+
+## Noise floor and retuning
+
+Before claiming corpus/model-adapter improvement:
+
+1. run two byte-identical copies through the same harness;
+2. register metric, worthwhile effect, repeated runs per case/condition, stopping rule and required workflow path;
+3. treat one run per case as an initial screen;
+4. report ceiling when all controls pass;
+5. add harder held-out cases in a separately registered run.
+
+Never extend a run until a gain appears. A candidate must clear observed noise. A tie or underpowered point estimate is inconclusive.
+
+Workflow measurement:
+
+- separate workflow adherence from task outcome;
+- record phases actually entered;
+- clean results cannot support claims about unexercised phases.
+
+Codex execution:
+
+- run local processes sequentially;
+- record host setup warnings;
+- reject only warnings that change condition access, inputs, outputs or another equal condition;
+- disable implicit system-skill discovery in isolated runs;
+- copy only the selected skill condition into the workspace.
+
+Record when available:
+
+- model revision;
+- harness;
+- reasoning setting;
+- skill commit;
+- token use;
+- latency;
+- interventions;
+- limits.
+
+Never compare different model revisions and call the difference a skill gain.
+
+## Capability preservation
+
+Before shortening or relocating guidance:
+
+- map each removed meaning to surviving instruction, example or check;
+- include reasons, exceptions and uncertainty;
+- restore missing obligations;
+- treat stored text as insufficient proof of retrieval;
+- inspect reference reads and resulting behavior separately.
+
+Regression review:
+
+- report previous/candidate results for every case and repeat;
+- review every previous-pass/candidate-fail pair individually;
+- a better total cannot cancel a pair;
+- preserve failed output and check evidence;
+- never rerun away a completed failure;
+- distinguish output failure from evidence that a particular instruction caused it;
+- check task contract, grader, retrieved context and implementation before choosing a fix;
+- repair the specific failure while preserving accepted capabilities;
+- restore earlier wording when evidence supports that remedy;
+- a paired failure alone does not require broad rollback;
+- record unresolved failures and adoption reasons;
+- a small all-pass sample does not guarantee zero regressions outside tested cases.
 
 ## Reference implementation
 
-Ponytail 4.9.0 at commit `974d940a1c5344210874150b98ff0d2c861fab6a` is the
-reference for repeated comparisons, a short-instruction control, concrete failure
-reproductions, and separate completion and maintenance measurements. See its
-[agentic harness](https://github.com/DietrichGebert/ponytail/blob/974d940a1c5344210874150b98ff0d2c861fab6a/benchmarks/agentic/run.py)
-and [comprehension/reuse results](https://github.com/DietrichGebert/ponytail/blob/974d940a1c5344210874150b98ff0d2c861fab6a/benchmarks/results/2026-06-22-issue-245-217-comprehension.md).
+Ponytail 4.9.0 at `974d940a1c5344210874150b98ff0d2c861fab6a` is the comparison reference for:
 
-Reuse Simple's existing Luna runner, fixture checks, and result schema. Ponytail's
-runner depends on Claude Code and blocks shell verification; Simple's execution
-tasks need Codex, shell checks and actual follow-up turns. Its feature-size scorer
-also treats a nonempty diff as correctness until a separate completeness review.
-Keep independent behavioral checks here. This adapts the evaluation method; it does
-not vendor Ponytail's code or establish a Simple performance gain.
+- repeated comparisons;
+- a short-instruction control;
+- concrete failure reproductions;
+- separate completion and maintenance measurements.
 
+Sources:
 
-The reference owns its published measurements; Simple owns its own result claims.
-Reconsider the adapter when the host, tool access, continuation API or upstream scorer
-changes. Compare the actual source contract before porting a new reference change.
+- [agentic harness](https://github.com/DietrichGebert/ponytail/blob/974d940a1c5344210874150b98ff0d2c861fab6a/benchmarks/agentic/run.py)
+- [comprehension/reuse results](https://github.com/DietrichGebert/ponytail/blob/974d940a1c5344210874150b98ff0d2c861fab6a/benchmarks/results/2026-06-22-issue-245-217-comprehension.md)
+
+Reuse Simple's existing:
+
+- Luna runner;
+- fixture checks;
+- result schema.
+
+Do not reuse Ponytail's runner directly because it:
+
+- depends on Claude Code;
+- blocks shell verification;
+- lacks Codex, shell checks and actual follow-up turns needed here;
+- treats a nonempty diff as correctness until separate completeness review.
+
+Keep independent behavioral checks here. This adapts evaluation method; it does not vendor Ponytail code or establish a Simple performance gain.
+
+Ownership boundary:
+
+- Ponytail owns its published measurements;
+- Simple owns its own result claims;
+- reconsider the adapter when host, tool access, continuation API or upstream scorer changes;
+- compare the actual source contract before porting a new reference change.

@@ -1,7 +1,11 @@
 # Evaluation decisions
 
-This index records the current use of each run. `Valid` means that the harness and
-grader contract can support the stated decision. It does not mean statistical proof.
+## Index contract
+
+- This index records the current use of each run.
+- `Valid` means the harness and grader contract can support the stated decision.
+- `Valid` does not mean statistical proof.
+- Run directories are frozen evidence; rewriting active guidance does not rewrite their records.
 
 | Run | Status | Decision |
 | --- | --- | --- |
@@ -67,6 +71,7 @@ grader contract can support the stated decision. It does not mean statistical pr
 | [Activation description A/B](2026-09-13-activation-ab/README.md) | Gate passed; narrower description ships | Luna: current should-fire 12/12 with 3/12 false fires, candidate 12/12 with 0/12; 48 cells, order reversed in the second repeat. The current condition drifted from 6/12 to 3/12 between runs; the candidate sits below both. Should-fire cost fell about 11 percent. |
 | [Plugin eval trial](2026-09-13-plugin-eval-trial/README.md) | Tool works; case did not discriminate on Claude | `claude plugin eval` two-arm run on one converted case: with 1.0, without 1.0, delta 0, skill invoked. Different from Luna's 0/2 versus 2/2; a model difference. Grader files need frontmatter Simple's do not carry. |
 
-Runs from 27 August with a condition map and TSV result now also contain normalized
-`results.json` records. Earlier files keep their original format unless the source data
-can support a truthful conversion.
+## Normalization boundary
+
+- Runs from 27 August with a condition map and TSV result also contain normalized `results.json` records.
+- Earlier files keep their original format unless source data supports truthful conversion.

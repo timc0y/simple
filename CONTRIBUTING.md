@@ -1,40 +1,41 @@
 # Contributing to Simple
 
-Simple is a small, portable agent skill. Changes should improve an observed
-decision, failure or workflow without adding a second method or unnecessary
-host-specific copies.
+Simple is a small, portable agent skill. Change it only to improve an observed decision, failure or workflow without duplicating the method or host-specific copies.
 
 ## Before proposing a change
 
-- Read [the repository guide](AGENTS.md), [project reality](SIMPLE.md) and the
-  relevant [skill reference](skills/simple/SKILL.md).
-- Describe the affected user action, current behavior, expected outcome and the
-  smallest reproduced obstruction.
-- Keep project-specific facts in the owning repository, not in the shared method.
-- Avoid adding mandatory modes, services or persistent queues without evidence.
+- Read [AGENTS.md](AGENTS.md), [SIMPLE.md](SIMPLE.md) and the relevant [skill reference](skills/simple/SKILL.md).
+- Report: affected user action, current behavior, expected outcome and smallest reproduced obstruction.
+- Keep project-specific facts in the owning repository, not the shared method.
+- Do not add mandatory modes, services or persistent queues without evidence.
 
-## Verify what changed
+## Verify
 
-Run `npm test`, `node skills/simple/scripts/simple.mjs check` and
-`git diff --check`. Use the relevant offline verifier self-tests. For claims
-about agent behavior, use the matched-condition [evaluation protocol](evals/README.md)
-and retain negative, invalid and inconclusive results.
+Run:
 
-A successful unit test is not a claim of model improvement; a model response is not
-proof of real execution. Keep the limits of both visible.
+```sh
+npm test
+node skills/simple/scripts/simple.mjs check
+git diff --check
+```
 
-## Public repository hygiene
+Use the relevant offline verifier self-tests. For agent-behaviour claims, use the matched-condition [evaluation protocol](evals/README.md). Retain negative, invalid and inconclusive results.
 
-This repository is public. Do **not** commit secrets, private user conversations,
-personally identifying transcripts, unredacted provider responses, credentials,
-machine-specific settings or `.local/` files. Redact sample logs before attaching
-them to public issues. If a credential has already reached Git history, simply
-deleting it in a new commit does **not** revoke or erase it: rotate it and address
-history through an appropriate incident response.
+A passing unit test is not a model-improvement claim. A model response is not proof of real execution.
 
-The `evals/results/` material and pinned `upstream/` archives are retained
-research evidence. Do not delete or rewrite them just to reduce file counts.
-Document evidence corrections instead.
+## Public hygiene
 
-Repository edits do not automatically authorize a Git tag, package release,
-plugin publication, external account action or deployment.
+Do not commit:
+
+- secrets or credentials
+- private user conversations
+- personally identifying transcripts
+- unredacted provider responses
+- machine-specific settings
+- `.local/` files
+
+Redact sample logs before attaching them to public issues. If a credential reaches Git history, deleting it later does not revoke or erase it: rotate it and follow incident response.
+
+`evals/results/` and pinned `upstream/` archives are retained evidence. Do not delete or rewrite them merely to reduce file counts; document corrections instead.
+
+Repository edits do not authorize a Git tag, package release, plugin publication, external account action or deployment.

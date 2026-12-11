@@ -1,17 +1,18 @@
 # Research decisions
 
-Each report answers one question. The report keeps its sources and method. This index
-records the current decision and the evidence that followed it.
+## Index contract
 
-Simple incorporates selected PStack and Ponytail lessons in its existing references.
-The [upstream adoption map](../upstream/README.md) records the sources, adaptations and
-update procedure. The source archives are review material, not runtime instructions.
-The [workflow screen](../evals/results/2026-09-07-workflow-screen/README.md) preserves
-original grades and a corrected all-pass result. It establishes no comparative gain.
+- Each report answers one question and keeps its sources and method unchanged.
+- This index records the current decision and later evidence.
+- Reports are evidence, not runtime instructions.
+- Rewriting active guidance does not rewrite frozen research evidence.
 
-The [workflow coverage map](../upstream/coverage.md) extends that adoption to the full
-pinned skill and playbook inventory. The [workflow screen](../evals/workflow/README.md)
-defines a bounded Luna execution check; it does not establish superiority over either upstream project.
+Ownership:
+
+- [upstream adoption map](../upstream/README.md): sources, adaptations and update procedure;
+- [workflow coverage map](../upstream/coverage.md): pinned skill/playbook inventory;
+- [workflow screen](../evals/results/2026-09-07-workflow-screen/README.md): original grades plus corrected all-pass result; no comparative gain;
+- [workflow check](../evals/workflow/README.md): bounded Luna execution check; no superiority claim over either upstream project.
 
 | Report | Current decision | Later evidence |
 | --- | --- | --- |
@@ -36,11 +37,11 @@ defines a bounded Luna execution check; it does not establish superiority over e
 | [Instruction audits, September 2026](instruction-audits-2026-09.md) | Slim command files, model-tier names, literal proof labels, and the init conflict per the model-run audit; adopt the i-have-adhd rules, mechanism, and eval dimensions listed there; reject its time estimates, command-first order, global flag, and blocker gate. | The 12 September readable-rules and slimming runs decide whether the skill-text changes ship. |
 | [Jev decision models and agent harnesses](jev-decision-models.md) | Retain the dated hypothesis about model-assisted writing review, evaluation grading, profile claims and reconciliation. The old permission-parser candidate is historical; no runtime change is adopted. | Calibration on this repository, prediction of actual corrections and routed-versus-injected context remain untested. Any proposed check needs matched evidence and cannot grant action authority. |
 
-The reports are not runtime instructions. Adopt conclusions that serve the intended
-capabilities and fit their scope. Use isolated comparisons to assess behavior and
-support improvement claims. A tied score alone does not justify withholding a useful
-correction. Current evaluation decisions live in the [result index](../evals/results/README.md).
+## Use
 
-The [preservation and reference-led development section](simple-skill-ideas.md#preservation-and-reference-led-development--6-september-2026)
-retains the September hypotheses, shortening audit and counterexamples. These are
-research candidates; their presence does not add them to the active skill.
+- Adopt conclusions that serve intended capabilities and fit their scope.
+- Use isolated comparisons to assess behavior and support improvement claims.
+- A tied score alone does not justify withholding a useful correction.
+- Current evaluation decisions live in the [result index](../evals/results/README.md).
+
+The [preservation and reference-led development section](simple-skill-ideas.md#preservation-and-reference-led-development--6-september-2026) retains September hypotheses, shortening audit and counterexamples. These are research candidates; their presence does not add them to the active skill.

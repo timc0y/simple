@@ -1,34 +1,51 @@
 # Capability profiles
 
-Use one canonical Simple skill. Adapt the amount of guidance to observed model and
-harness behaviour, not to marketing names or assumptions about a model family.
-The maintained host adapters are OpenCode, Claude Code, Codex and Antigravity.
-A historical comparison with another host does not add it to supported scope.
-Inspect the installed host version, active skill path and actual permissions before
-using a capability; API-shaped test doubles do not establish native support.
+## Scope
+
+Use one canonical Simple skill. Adapt guidance amount to observed model and harness behaviour, not marketing names or assumptions about a model family.
+
+- Maintained host adapters: OpenCode, Claude Code, Codex, Antigravity.
+- Historical comparison with another host does not add it to supported scope.
+- Inspect installed host version, active skill path and actual permissions before using a capability.
+- API-shaped test doubles do not establish native support.
 
 ## Delegation tiers
 
-Subagents are optional. Use them only when the host exposes delegation and a bounded
-independent task could improve the result. Use the capability information that the
-current host or subagent tool exposes. This includes models, effort controls,
-permissions, and context modes. Do not require an alias that the host does not expose.
+Subagents are optional. Use them only when the host exposes delegation and a bounded independent task could improve the result.
 
-Route work by observed capability, consequence, and cost. Narrow, repeatable
-evidence work can go to the least costly model the host offers; interpretation,
-independent solutions, and falsification need more; ambiguous synthesis and
-difficult-to-reverse decisions need the most capable model available. Model names
-change; host-provided capability information is the contract.
+Use host/subagent capability information:
 
-Choose the least costly model likely to complete the bounded role. Reasoning effort
-is a separate control: use more only when the role's ambiguity or consequence needs
-it. If model selection is unavailable, inherit the current model. If delegation is
-unavailable, complete the workflow in the lead context and state when a review was not
-independent.
+- models;
+- effort controls;
+- permissions;
+- context modes.
 
-Escalate when evidence shows the assigned capability is insufficient: interpretation
-that a bounded agent got wrong, or a material conflict, public contract, retained
-data, security, recovery, or other difficult-to-reverse consequence.
+Do not require an alias the host does not expose.
+
+Routing:
+
+- narrow repeatable evidence work: least costly suitable model;
+- interpretation, independent solutions and falsification: stronger capability;
+- ambiguous synthesis and difficult-to-reverse decisions: most capable available model;
+- host-provided capability information is the contract; model names change.
+
+Selection rules:
+
+- choose the least costly model likely to complete the bounded role;
+- use more reasoning effort only when ambiguity or consequence needs it;
+- inherit the current model when selection is unavailable;
+- complete in lead context when delegation is unavailable;
+- state when a review was not independent.
+
+Escalate when evidence shows assigned capability is insufficient:
+
+- bounded interpretation was wrong;
+- material conflict;
+- public contract;
+- retained data;
+- security;
+- recovery;
+- other difficult-to-reverse consequence.
 
 ## Autonomous
 
@@ -36,54 +53,92 @@ Use for strong frontier models and tasks with safe, inspectable actions.
 
 Provide:
 
-- the requested outcome;
-- the nearest `SIMPLE.md` facts that change the decision or writing;
-- hard constraints and the authority boundary;
-- the existing owner and ordinary path when known;
+- requested outcome;
+- nearest `SIMPLE.md` facts that change the decision or writing;
+- hard constraints and authority boundary;
+- existing owner and ordinary path when known;
 - independent proof and explicit stop conditions.
 
-For writing, also provide the reader, destination, source facts, and plain-output
-standard. Do not prescribe a document outline when the model can choose the smallest
-useful structure itself.
+Writing tasks also need:
 
-For operator emulation, provide the documented doctrine, its source, repository facts,
-and the proof boundary. Ask for an independent baseline and doctrine pass without
-scripting the conclusion.
+- reader;
+- destination;
+- source facts;
+- plain-output standard.
 
-Do not enumerate obvious tool calls, repeat the core method in several forms, or add
-worked examples by default. Let the model choose the route while preserving the
-contract.
+Do not prescribe a document outline when the model can choose the smallest useful structure.
+
+Operator emulation also needs:
+
+- documented doctrine;
+- source;
+- repository facts;
+- proof boundary.
+
+Ask for independent baseline and doctrine pass without scripting the conclusion.
+
+Avoid:
+
+- enumerating obvious tool calls;
+- repeating the core method in several forms;
+- default worked examples.
+
+Let the model choose the route while preserving the contract.
 
 ## Guided
 
-Use when the model misses scope, ownership, or proof without more structure, or when
-the task has consequential state transitions.
+Use when:
 
-Make the decision stages explicit: establish reality, identify the owner, name the
-obstruction, choose the smallest design, remove displaced machinery, and verify the
-result. Add one checkpoint before irreversible or externally visible actions.
+- the model misses scope, ownership or proof without structure;
+- the task has consequential state transitions.
 
-For writing, name the required content and give a minimal allowed structure. State
-plain-Markdown constraints directly when the model otherwise adds tables, decorative
-headings, repetition, or unsupported background.
+Make decision stages explicit:
 
-For operator emulation, make the sequence explicit: baseline, sourced doctrine,
-challenged requirement, blind spot, synthesis, and proof. State that personality
-imitation and simulated user evidence are invalid.
+1. establish reality;
+2. identify owner;
+3. name obstruction;
+4. choose smallest design;
+5. remove displaced machinery;
+6. verify result.
 
-Use an example only when a representative evaluation shows that a short example fixes
-a repeatable failure without narrowing valid solutions.
+Add one checkpoint before irreversible or externally visible actions.
+
+Writing tasks:
+
+- name required content;
+- give a minimal allowed structure;
+- state plain-Markdown constraints directly when the model otherwise adds tables, decorative headings, repetition or unsupported background.
+
+Operator emulation:
+
+- baseline;
+- sourced doctrine;
+- challenged requirement;
+- blind spot;
+- synthesis;
+- proof.
+
+State that personality imitation and simulated user evidence are invalid.
+
+Use an example only when representative evaluation shows a short example fixes a repeatable failure without narrowing valid solutions.
 
 ## Scripted
 
-Use for compact models, repetitive operations, or fragile procedures where variation
-has little value.
+Use for:
 
-Move exact mechanics into inspected deterministic scripts. Give the model narrow
-inputs, typed outputs, fixed validation, retry limits, and success and failure stops.
-Keep architectural judgement and approval outside the script. For repeated writing
-formats, use a small validated template or linter only when free-form guidance has a
-measured failure; do not turn ordinary Markdown into a publishing framework.
+- compact models;
+- repetitive operations;
+- fragile procedures where variation has little value.
+
+Move exact mechanics into inspected deterministic scripts. Give the model:
+
+- narrow inputs;
+- typed outputs;
+- fixed validation;
+- retry limits;
+- success and failure stops.
+
+Keep architectural judgement and approval outside the script. For repeated writing formats, use a small validated template or linter only when free-form guidance has a measured failure; do not turn ordinary Markdown into a publishing framework.
 
 ## Capability probe
 
@@ -94,21 +149,33 @@ Before adding guidance for a new model or harness, test whether it:
 3. distinguishes missing evidence from permission to add or delete;
 4. chooses independent proof rather than self-grading implementation details;
 5. grounds progress claims in actual tool results;
-6. stops at authority, evidence, or recovery boundaries;
-7. selects design or writing mode without blending them unnecessarily;
+6. stops at authority, evidence or recovery boundaries;
+7. selects design or writing mode without unnecessary blending;
 8. preserves material facts while removing repetition and filler;
 9. produces plain Markdown without decorative structure unless requested;
-10. selects a relevant operator doctrine without anchoring on reputation;
-11. distinguishes documented principles, inference, simulation, and proof;
-12. preserves the doctrine's blind spots and real safety boundaries.
+10. selects relevant operator doctrine without anchoring on reputation;
+11. distinguishes documented principles, inference, simulation and proof;
+12. preserves doctrine blind spots and real safety boundaries.
 
-Start with the autonomous profile. Add the smallest adapter for a witnessed,
-repeatable failure. Remove the adapter when later evaluations pass without it.
+Start with the autonomous profile. Add the smallest adapter for a witnessed, repeatable failure. Remove the adapter when later evaluations pass without it.
 
 ## Evaluation record
 
-Record the skill commit, model revision, host or harness, reasoning setting, task,
-result, token use, latency, cost, interventions, operator-attribution errors, mode
-confusion, safety-boundary violations, and grader evidence. Compare no skill, canonical
-skill, and canonical skill plus adapter on identical tasks. Keep an adapter only when
-it improves quality or cost without weakening the proof contract.
+Record:
+
+- skill commit;
+- model revision;
+- host or harness;
+- reasoning setting;
+- task;
+- result;
+- token use;
+- latency;
+- cost;
+- interventions;
+- operator-attribution errors;
+- mode confusion;
+- safety-boundary violations;
+- grader evidence.
+
+Compare no skill, canonical skill and canonical skill plus adapter on identical tasks. Keep an adapter only when it improves quality or cost without weakening the proof contract.

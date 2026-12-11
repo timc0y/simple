@@ -20,11 +20,14 @@
 ## Current boundary
 
 - Claude Code and Codex share `hooks/hooks.json` and `scripts/hook.mjs`. Session sources: startup, resume, clear, compact and fork. Codex requires local review/trust for changed hooks.
+- Assembled context is capped at 10,000 characters. SessionStart and SubagentStart set Codex `additionalContextLimit` to `0` because the assembler owns that strict cap; reminder-only tool hooks do not.
 - OpenCode V1 uses `.opencode/plugins/simple.mjs`. V2 uses `integrations/opencode-v2` and resolves each session location.
 - Antigravity uses root `plugin.json`. Optional PreInvocation context comes from the installed skill's `scripts/antigravity.mjs`; user hook configuration is not overwritten.
+- Antigravity context uses the documented nested `systemMessage` injection shape. Because injected steps remain in history, the adapter stores only a digest and timestamp per conversation in temporary state to suppress unchanged repeats. That state is not repository truth or proof of host retention.
 - Antigravity's `.gemini/config` and `.gemini/antigravity-cli` paths are native Antigravity paths, not Gemini CLI support. Multiple workspace roots produce a diagnostic, not a guessed profile.
 - All adapters use `skills/simple/scripts/context.mjs`. The root script is a compatibility re-export; skill-only diagnostics need no checkout files.
 - Context is bounded and source failures are independent. Diagnostics identify exact raw source bytes and installed skill/assembler files, not every reference or model state.
+- T3 Code is a supported-host orchestrator, not a fifth Simple host. Its permission, Stop and application-context machinery is not adopted.
 - The optional name marker defaults off, preserves exact-format exceptions and never establishes correctness. No Stop hook reopens completion; no hook grants permissions.
 - Action and writing reminders are advisory. Native permissions and conversation authority remain authoritative.
 - Host-contract tests exercise adapters and payloads, not live model compaction survival or natural activation. `docs/hosts.md` owns installation details and evidence boundaries.

@@ -42,6 +42,16 @@ change; the two synthetic cases test intended decisions, not measured improvemen
 | [Vasconcelos et al.](https://cicl.stanford.edu/papers/vasconcelos2023explanations.pdf), [Kim et al.](https://arxiv.org/html/2405.00623v2), [Yona et al.](https://aclanthology.org/2024.emnlp-main.443/) | Verification effort and uncertainty wording can affect reliance. Expressed doubt need not reflect model uncertainty; transfer from the studied tasks to coding-agent updates remains an inference. | Decisive observations and specific unknowns in `references/writing.md`; reader-study limits in `evals/README.md` |
 | [Google's incident handoff](https://sre.google/sre-book/managing-incidents/), [AHRQ handoff guidance](https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/handoff.html) | Preserve state, responsibility and the next action. Receiving a handoff does not verify its claims or expand an agent's user-granted authority. | `references/writing.md`, handoff contract; `evals/handoff-evidence/` |
 
+## Host and harness research, 11 December 2026
+
+| Source | Contribution and limit | Simple owner |
+| --- | --- | --- |
+| [Claude hooks](https://code.claude.com/docs/en/hooks) | The 10,000-character per-string cap and spill-file behavior set the assembled-context budget. Newer lifecycle events did not create a Simple requirement. | `skills/simple/scripts/context.mjs`, `docs/hosts.md` |
+| [Codex hooks](https://learn.chatgpt.com/docs/hooks) | The default hook-output spill and explicit `additionalContextLimit` contract. `0` is used only because Simple independently caps output. | `hooks/hooks.json`, `docs/hosts.md` |
+| [Antigravity hooks](https://antigravity.google/docs/hooks/) | The supported hook locations, nested `systemMessage` replacement for deprecated `ephemeralMessage`, and the requirement not to repeat unchanged injected steps that remain in history. | `skills/simple/scripts/antigravity.mjs`, `docs/hosts.md` |
+| [OpenCode V2 server plugins](https://dev.opencode.ai/v2/docs/build/plugins/server/) | Separate context, compaction, generate and title model-request hooks plus powerful mutation surfaces. The existing registrations already match the needed subset; mutation and routing surfaces stay unused. | `integrations/opencode-v2/index.mjs`, `docs/hosts.md` |
+| [T3 Code](https://github.com/pingdotgg/t3code) at `4cba472e` | Application-orchestrator use of Claude SDK callbacks, SubagentStart context, Stop control and Codex hook observation. These are host-application needs, not Simple adapter requirements. | [T3 Code and host hooks](t3-harness-hooks-2026-12-11.md) |
+
 ## Papers
 
 The [writing, meaning and evaluation catalogue](writing-research.md) retains the

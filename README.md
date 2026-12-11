@@ -261,7 +261,7 @@ Restart Claude Code after updating. Review new or changed Codex hooks before tru
 
 - Claude and Codex use the shared hook on start, resume, fork and compaction.
 - OpenCode V1 uses the project instance; V2 resolves each session independently.
-- Antigravity's optional hook injects transient context before each model invocation.
+- Antigravity's optional hook injects system context before model invocation and suppresses unchanged repeats for the same conversation.
 - Adapters do not override permissions, create synthetic user requests or continue a completed task.
 - Hook output does not prove host delivery, model adherence or compaction survival.
 

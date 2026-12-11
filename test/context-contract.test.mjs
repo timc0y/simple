@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { assembleContext, MAX_SOURCE_BYTES, readContextFile } from "../skills/simple/scripts/context.mjs";
+import { assembleContext, MAX_CONTEXT_CHARS, MAX_SOURCE_BYTES, readContextFile } from "../skills/simple/scripts/context.mjs";
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "simple context "));
@@ -100,6 +100,10 @@ test("invalid budgets are rejected, not silently interpreted as unlimited", () =
   for (const maxChars of [NaN, Infinity, -Infinity, -1, 0.5, "12", null, 2 ** 53]) {
     assert.throws(() => assembleContext({ maxChars }), /finite nonnegative safe integer/);
   }
+});
+
+test("the default combined context fits Claude's hook string cap", () => {
+  assert.equal(MAX_CONTEXT_CHARS, 10000);
 });
 
 test("the regression case distinguishes the previous cross-line parser", (t) => {

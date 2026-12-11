@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,6 +70,8 @@ test("Claude and Codex start matcher covers forks but no unknown event suffixes"
   for (const source of ["startup", "resume", "clear", "compact", "fork"]) assert.equal(matcher.test(source), true);
   for (const source of ["refork", "resume-malicious", "future", ""]) assert.equal(matcher.test(source), false);
   assert.equal(hooks.Stop, undefined);
+  assert.equal(hooks.SessionStart[0].hooks[0].additionalContextLimit, 0);
+  assert.equal(hooks.SubagentStart[0].hooks[0].additionalContextLimit, 0);
 });
 
 test("session and compaction hooks reload changed facts without reading transcripts", (t) => {
@@ -105,15 +107,33 @@ test("skill-only installation runs context diagnostics without checkout dependen
   assert.equal(body.ready, false);
 });
 
-test("Antigravity emits transient context, not permission or completion decisions", (t) => {
+test("Antigravity emits system-message context, not permission or completion decisions", (t) => {
   const cwd = fixture(t);
   const response = contextResponse({ workspacePaths: [cwd], transcriptPath: join(cwd, "never-read") }, { env: isolated(cwd) });
-  assert.match(response.injectSteps[0].ephemeralMessage, /repository alpha/);
+  assert.match(response.injectSteps[0].systemMessage.systemMessage, /repository alpha/);
   assert.deepEqual(Object.keys(response), ["injectSteps"]);
-  assert.deepEqual(Object.keys(response.injectSteps[0]), ["ephemeralMessage"]);
+  assert.deepEqual(Object.keys(response.injectSteps[0]), ["systemMessage"]);
+  assert.deepEqual(Object.keys(response.injectSteps[0].systemMessage), ["systemMessage"]);
   const config = hookConfiguration();
   assert.deepEqual(Object.keys(config.simple), ["PreInvocation"]);
   assert.equal(config.simple.PreInvocation[0].type, "command");
+});
+
+test("Antigravity repeats injected context only when it changes", (t) => {
+  const cwd = fixture(t);
+  const stateDirectory = join(cwd, "injection-state");
+  const options = { env: isolated(cwd), stateDirectory };
+  const payload = { workspacePaths: [cwd], conversationId: "conversation-one", transcriptPath: join(cwd, "never-read") };
+  const first = contextResponse(payload, options);
+  assert.match(first.injectSteps[0].systemMessage.systemMessage, /repository alpha/);
+  assert.deepEqual(contextResponse(payload, options), {});
+  const files = readdirSync(stateDirectory);
+  assert.equal(files.length, 1);
+  assert.match(files[0], /^[0-9a-f]{64}\.json$/);
+  assert.doesNotMatch(readFileSync(join(stateDirectory, files[0]), "utf8"), /repository alpha|simple host/);
+  writeFileSync(join(cwd, "SIMPLE.md"), "# Simple\n\nchanged repository alpha\n");
+  assert.match(contextResponse(payload, options).injectSteps[0].systemMessage.systemMessage, /changed repository alpha/);
+  assert.match(contextResponse({ ...payload, conversationId: "conversation-two" }, options).injectSteps[0].systemMessage.systemMessage, /changed repository alpha/);
 });
 
 test("Antigravity never guesses one of multiple workspaces or falls back to process cwd", (t) => {
@@ -137,7 +157,7 @@ test("Antigravity configuration command actually runs in a path containing space
   const run = spawnSync(command, { shell: true, encoding: "utf8", env: isolated(cwd),
     input: JSON.stringify({ workspacePaths: [cwd], invocationNum: 0 }) });
   assert.equal(run.status, 0, run.stderr);
-  assert.match(JSON.parse(run.stdout).injectSteps[0].ephemeralMessage, /repository alpha/);
+  assert.match(JSON.parse(run.stdout).injectSteps[0].systemMessage.systemMessage, /repository alpha/);
   writeFileSync(join(cwd, "SIMPLE.md"), "changed current fact");
   const next = spawnSync(command, { shell: true, encoding: "utf8", env: isolated(cwd), input: JSON.stringify({ workspacePaths: [cwd], invocationNum: 1 }) });
   assert.match(next.stdout, /changed current fact/);

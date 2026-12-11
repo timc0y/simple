@@ -241,6 +241,22 @@ test("action reminders use conversation authority without per-turn word decision
   assert.match(JSON.parse(run("Bash", "git push origin main").stdout).hookSpecificOutput.additionalContext, /conversation/);
 });
 
+test("action reminders bound long and repeated guard matches", () => {
+  const root = mkdtempSync(join(tmpdir(), "simple-guard-bound-"));
+  const operator = join(root, "operator.md");
+  const tokens = Array.from({ length: 8 }, (_, index) => `token${index}${"x".repeat(180)}`);
+  writeFileSync(operator, `# Operator\n\n## Guard\n\n${tokens.map((token) => `- ${token}`).join("\n")}\n`);
+  const result = spawnSync(process.execPath, [hook], {
+    input: JSON.stringify({ hook_event_name: "PreToolUse", cwd: root, tool_name: "Bash", tool_input: { command: tokens.join(" ") } }),
+    encoding: "utf8", env: { ...process.env, SIMPLE_OPERATOR_FILE: operator }
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const context = JSON.parse(result.stdout).hookSpecificOutput.additionalContext;
+  assert.match(context, /\+3 more/);
+  assert.ok(context.length < 1800, `unexpectedly large reminder: ${context.length}`);
+  assert.doesNotMatch(context, new RegExp(`token7${"x".repeat(180)}`));
+});
+
 test("authorization guidance is present before tool selection without a profile", () => {
   const root = mkdtempSync(join(tmpdir(), "simple-approval-context-"));
   const operator = join(root, "operator.md");

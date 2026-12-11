@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { assembleContext } from "../scripts/context.mjs";
+import { assembleContext, MAX_CONTEXT_CHARS } from "../scripts/context.mjs";
 import openCode from "../.opencode/plugins/simple.mjs";
 
 function project(name) {
@@ -31,7 +31,7 @@ test("the combined budget labels partial sources without silently losing provena
   const operator = join(cwd, "operator.md");
   writeFileSync(operator, "O".repeat(5900));
   const result = assembleContext({ cwd, env: { SIMPLE_OPERATOR_FILE: operator } });
-  assert.ok(result.text.length <= 12000);
+  assert.ok(result.text.length <= MAX_CONTEXT_CHARS);
   assert.equal(result.sources.length, 3);
   assert.ok(result.sources.some(x => !x.complete));
   assert.match(result.text, /Partial .* context/);

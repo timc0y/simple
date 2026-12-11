@@ -6,7 +6,7 @@ import { dirname, join, parse, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const MAX_FILE_CHARS = 6000;
-export const MAX_CONTEXT_CHARS = 12000;
+export const MAX_CONTEXT_CHARS = 10000;
 export const MAX_SOURCE_BYTES = 1024 * 1024;
 
 // Output clipping must not hide an unbounded read or wait forever on a named pipe.
@@ -123,7 +123,7 @@ export function assembleContext({ cwd = process.cwd(), env = process.env, home =
   }
 
   add("profile", profile,
-    "\n\nUse these observed facts when they materially affect design or writing. Choose the smallest truthful design and keep prose plain and load-bearing. Establish any material unknown before relying on it. Load $simple specialist references only when needed.", operator ? 1700 : 0);
+    "\n\nUse these observed facts when they affect design or writing. Choose the smallest truthful design and keep prose plain and load-bearing. Establish material unknowns first. Load $simple references only when needed.", operator ? 1700 : 0);
   add("round", round,
     "\n\nFor status, recover the active task and user corrections; check current evidence before calling mutable state current. The round is a handoff, not proof that external state is unchanged.", operator ? 1700 : 0);
   add("operator", operator, (content) =>

@@ -9,7 +9,8 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs\"",
             "statusMessage": "Loading repository reality",
-            "timeout": 3
+            "timeout": 3,
+            "additionalContextLimit": 0
           }
         ]
       }
@@ -21,7 +22,8 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs\"",
             "statusMessage": "Loading repository reality",
-            "timeout": 3
+            "timeout": 3,
+            "additionalContextLimit": 0
           }
         ]
       }

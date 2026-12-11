@@ -1,10 +1,7 @@
 #!/usr/bin/env node
 
-import { existsSync } from "node:fs";
-import { homedir } from "node:os";
-import { dirname, join, parse, resolve } from "node:path";
-import { MAX_PROFILE_CHARS, roundPathFor } from "../skills/simple/scripts/simple.mjs";
-import { assembleContext, readContextFile } from "./context.mjs";
+import { resolve } from "node:path";
+import { assembleContext, findOperator, findProfile, readContextFile } from "./context.mjs";
 
 export const RECONCILIATION_REMINDER = "Before your final response, update each existing truth owner made false by the final diff. Remove completed instructions from the ordered queue. Delete fulfilled temporary plans, reviews, audits, status notes, and handoffs after their evidence has moved to the durable owner; Git preserves their history. Preserve decisions, contracts, retained evidence, recovery paths, and unknown obligations. Leave unrelated documents and user changes alone. If the final diff already satisfies this, make no further edits and do not repeat checks that already passed against it. Treat this as an internal check, then answer the user's request with its outcome, verification and remaining limits.";
 
@@ -42,44 +39,6 @@ try {
   writeJson({});
 }
 
-export function findProfile(start) {
-  let directory = resolve(start);
-  const root = parse(directory).root;
-
-  while (true) {
-    const candidate = resolve(directory, "SIMPLE.md");
-    if (existsSync(candidate)) return candidate;
-    if (existsSync(resolve(directory, ".git")) || directory === root) return null;
-    directory = dirname(directory);
-  }
-}
-
-export function profileContext(path) {
-  const profile = readContextFile(path).toString("utf8");
-  const truncated = profile.length > MAX_PROFILE_CHARS;
-  const body = truncated ? `${profile.slice(0, MAX_PROFILE_CHARS)}\n\n[Profile truncated: shorten SIMPLE.md.]` : profile.trim();
-  return `Repository-specific Simple context from ${path}:\n\n${body}\n\nUse these observed facts when they materially affect design or writing. Choose the smallest truthful design and keep prose plain and load-bearing. Establish any material unknown before relying on it. Load $simple specialist references only when the task needs them.`;
-}
-
-export function roundContext(profilePath) {
-  const path = roundPathFor(profilePath);
-  if (!existsSync(path)) return "";
-  const round = readContextFile(path).toString("utf8");
-  const body = round.length > MAX_PROFILE_CHARS ? `${round.slice(0, MAX_PROFILE_CHARS)}\n\n[Round truncated: close finished items into their owners.]` : round.trim();
-  return `Active Simple round from ${path}:\n\n${body}\n\nAnswer status questions from it in its shape, append decisions the user makes, and do not widen the scope beyond its stop condition without saying so. Temporary plans, audits, and handoffs for this repository live beside it in the same folder and are deleted when fulfilled.`;
-}
-
-export function findOperator() {
-  const candidate = process.env.SIMPLE_OPERATOR_FILE || join(homedir(), ".config", "simple", "operator.md");
-  return existsSync(candidate) ? candidate : null;
-}
-
-export function operatorContext(path) {
-  const text = readContextFile(path).toString("utf8");
-  const body = text.length > MAX_PROFILE_CHARS ? `${text.slice(0, MAX_PROFILE_CHARS)}\n\n[Operator file truncated: shorten it.]` : text.trim();
-  return `Operator working rules from ${path}:\n\n${body}\n\nThese describe how this person works and reads. Apply them in every reply. They do not override repository facts or the user's applicable authorization.\n\n${AUTHORIZATION_GUIDANCE}`;
-}
-
 export function guardPatterns(operatorPath) {
   if (!operatorPath) return [];
   const text = readContextFile(operatorPath).toString("utf8");
@@ -97,6 +56,11 @@ export function guardPatterns(operatorPath) {
     });
 }
 
+function clipPattern(text, length = 120) {
+  const characters = [...text];
+  return characters.length <= length ? text : `${characters.slice(0, length - 1).join("")}…`;
+}
+
 export function authorizationReminder(payload, operatorPath) {
   const patterns = guardPatterns(operatorPath);
   if (!patterns.length) return "";
@@ -104,7 +68,9 @@ export function authorizationReminder(payload, operatorPath) {
   const command = inputText(payload.tool_input ?? payload.toolInput ?? {});
   const hits = patterns.filter((entry) => (entry.tool ? entry.pattern.test(toolName) : entry.pattern.test(command)));
   if (!hits.length) return "";
-  return `Tool input mentions configured action patterns (${hits.map((entry) => entry.source).join("; ")}). A match may be quoted text or a read-only operation; it does not establish an action or its approval. ${AUTHORIZATION_GUIDANCE}`;
+  const shown = hits.slice(0, 5).map((entry) => clipPattern(entry.source));
+  const remainder = hits.length > shown.length ? `; +${hits.length - shown.length} more` : "";
+  return `Tool input mentions configured action patterns (${shown.join("; ")}${remainder}). A match may be quoted text or a read-only operation; it does not establish an action or its approval. ${AUTHORIZATION_GUIDANCE}`;
 }
 
 function isShellTool(toolName) {

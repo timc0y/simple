@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 
-import { realpathSync } from "node:fs";
-import { isAbsolute, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { assembleContext } from "./context.mjs";
 
@@ -19,22 +21,49 @@ export function hookConfiguration() {
   return { simple: { PreInvocation: [{ type: "command", command, timeout: 3 }] } };
 }
 
+function systemMessage(text) {
+  return { injectSteps: [{ systemMessage: { systemMessage: text } }] };
+}
+
+function digest(text) {
+  return createHash("sha256").update(text).digest("hex");
+}
+
+function deduplicatedSystemMessage(text, payload, options) {
+  const conversationId = payload?.conversationId;
+  if (typeof conversationId !== "string" || conversationId.length === 0) return systemMessage(text);
+  const directory = options.stateDirectory ?? join(tmpdir(), "simple-antigravity");
+  const value = digest(text);
+  try {
+    mkdirSync(directory, { recursive: true, mode: 0o700 });
+    const path = join(directory, `${digest(`antigravity:${conversationId}`)}.json`);
+    let prior = null;
+    try {
+      prior = JSON.parse(readFileSync(path, "utf8"));
+    } catch {}
+    if (prior?.version === 1 && prior.digest === value) return {};
+    writeFileSync(path, JSON.stringify({ version: 1, digest: value, updatedAt: new Date().toISOString() }), { mode: 0o600 });
+  } catch {
+    process.stderr.write("simple antigravity: injection state unavailable; repeated context is possible\n");
+  }
+  return systemMessage(text);
+}
+
 export function contextResponse(payload, options = {}) {
   const raw = payload?.workspacePaths;
   if (!Array.isArray(raw) || raw.some((path) => typeof path !== "string" || !isAbsolute(path))) {
-    return { injectSteps: [{ ephemeralMessage: "Simple: workspace identity is unavailable. No repository context was injected; establish the active directory before reading its profile." }] };
+    return deduplicatedSystemMessage("Simple: workspace identity is unavailable. No repository context was injected; establish the active directory before reading its profile.", payload, options);
   }
   const roots = [...new Set(raw.map((path) => resolve(path)))];
   if (roots.length !== 1) {
-    return { injectSteps: [{ ephemeralMessage: "Simple: the host has zero or multiple workspace roots. No repository context was injected. Select the working directory for this task and read its nearest SIMPLE.md; do not merge unrelated profiles." }] };
+    return deduplicatedSystemMessage("Simple: the host has zero or multiple workspace roots. No repository context was injected. Select the working directory for this task and read its nearest SIMPLE.md; do not merge unrelated profiles.", payload, options);
   }
   const current = assembleContext({ ...options, cwd: roots[0] });
   for (const error of current.errors) process.stderr.write(`simple antigravity: ${error}\n`);
   if (!current.text) {
-    return current.complete ? {} : { injectSteps: [{ ephemeralMessage: "Simple context is unavailable; read the owning sources before relying on repository facts." }] };
+    return current.complete ? {} : deduplicatedSystemMessage("Simple context is unavailable; read the owning sources before relying on repository facts.", payload, options);
   }
-  // Transient context avoids growing durable history on every model invocation.
-  return { injectSteps: [{ ephemeralMessage: current.text }] };
+  return deduplicatedSystemMessage(current.text, payload, options);
 }
 
 async function readInput() {

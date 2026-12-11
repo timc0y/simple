@@ -27,6 +27,10 @@ The installer checks all destinations first, replaces only stale symlinks and ne
 - Both packages point to `hooks/hooks.json`, which runs `scripts/hook.mjs`.
 - SessionStart matcher: startup, resume, clear, compact and fork.
 - SubagentStart receives the same repository sources.
+- Combined context is capped at 10,000 characters, Claude's per-string hook cap; larger Claude output is replaced by a file path and short preview.
+- SessionStart and SubagentStart set Codex `additionalContextLimit` to `0` because the assembler already enforces that character cap. This keeps bounded context out of Codex spill files.
+- `additionalContextLimit` is a Codex key in the shared file. Claude Code 2.1.341 strict plugin validation does not reject it, and `claude --init-only --plugin-dir` loaded the plugin and ran SessionStart successfully. Model delivery remains unverified.
+- Guard reminders show at most five clipped matches plus a count. They do not stream a large operator file into hook output.
 - Post-edit reconciliation is advisory; there is no Stop hook.
 - Codex accepts the shared `CLAUDE_PLUGIN_ROOT` compatibility variable.
 - Review new or changed hook definitions on each machine; installation is not trust.
@@ -111,7 +115,10 @@ Configuration rules:
 Runtime rules:
 
 - Only PreInvocation is registered.
-- Responses use `injectSteps` with `ephemeralMessage`; fresh context does not append durable history repeatedly.
+- Responses use `injectSteps` with the documented nested `systemMessage` shape; `ephemeralMessage` is deprecated.
+- Injected steps remain in Antigravity conversation history. The adapter suppresses an unchanged repeat for the same conversation by storing only a SHA-256 digest and timestamp in a small temporary state file; it never stores the injected content there.
+- A missing conversation id preserves the older always-inject behavior because the hook has no safe deduplication key.
+- Deduplication does not prove Antigravity preserves injected context through compaction.
 - The hook ignores transcript paths, emits no permission decisions and never retries a finished answer.
 - Zero-root, relative-root and multi-root payloads receive a diagnostic; the first workspace and process cwd are never guessed.
 - For a multi-root task, select the intended directory and read its profile explicitly.
@@ -119,6 +126,16 @@ Runtime rules:
 - Generated Windows commands reject quote, percent and exclamation characters in command paths instead of relying on unsafe shell expansion. Use a normal local path, regenerate the snippet and verify it in that host.
 
 Sources: [skills](https://antigravity.google/docs/skills), [plugins](https://antigravity.google/docs/plugins/), [hook payload and configuration](https://antigravity.google/docs/hooks/).
+
+## T3 Code
+
+- T3 Code is an orchestrator for provider harnesses, not a fifth Simple host.
+- Its Claude adapter uses SDK `canUseTool`, SubagentStart context and Stop callbacks for T3-owned permissions, subagent instructions and completion control.
+- Its Codex adapter observes `hook/completed` notifications and restores client context around older compaction behavior.
+- Those mechanisms serve an application orchestrator. They do not justify Simple permission decisions, Stop reopening, runtime state or a T3-specific instruction fork.
+- Simple remains available through the underlying supported host's ordinary skill and hook delivery.
+
+Sources: [T3 Code](https://github.com/pingdotgg/t3code), [research decision](../research/t3-harness-hooks-2026-12-11.md).
 
 ## Verification record — 24 October 2026
 
@@ -152,7 +169,7 @@ These are implementation and verifier results, not a model benchmark.
 
 ## Verification and evidence boundaries
 
-`npm test` covers generated context-budget cases, the old blank-name parser negative control, actual hook subprocesses, copied-skill diagnostics, installer collision checks and exact-shape OpenCode V2 fixtures. Antigravity's printed command is executed in a scratch path containing spaces and reads changed facts on the next invocation. No model credentials are required.
+`npm test` covers generated context-budget cases, the exact 10,000-character default cap, Codex context-limit keys, bounded guard matches, the old blank-name parser negative control, actual hook subprocesses, copied-skill diagnostics, installer collision checks and exact-shape OpenCode V2 fixtures. Antigravity's printed command is executed in a scratch path containing spaces, emits the nested `systemMessage` shape, suppresses an unchanged repeat for one conversation and reads changed facts on the next invocation. No model credentials are required.
 
 Keep these evidence levels separate:
 
